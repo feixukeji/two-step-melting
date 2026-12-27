@@ -2,7 +2,7 @@
 
 Xulei Sun, Yale University · xulei.sun@yale.edu
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Numerical checks](verification/)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Numerical checks](verification/) · [Lean proof](lean/README.md)
 
 A triangular lattice crystal has lattice-valued slips and integer changes of angular lift. Dislocations and disclinations enter the same local Burgers vector. The energy uses linearized elasticity. The angular character has frequency $2\pi/\sqrt{3}$.
 
@@ -18,6 +18,8 @@ The correlations are nondecreasing in inverse temperature at fixed energies. The
 
 **Theorem 2** (page 4) treats the high-temperature Ariza–Ortiz crystal at fixed $w_0$, without disclinations. Both logarithmic slopes for the sixfold correlation have leading term $18/(\pi A\beta w_0)$ with exponentially small relative error. A unique exponent at fixed temperature remains open. Section 9 treats the zero-strain Hessian before the volume limit. Section 11 gives a convergent series for the longitudinal structure factor after the volume limit.
 
+Theorem 1 is also proved in Lean 4.
+
 The low-temperature paper is available on [Zenodo](https://doi.org/10.5281/zenodo.25662052).
 
 ## Build
@@ -29,6 +31,19 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex &&
 pdflatex -interaction=nonstopmode -halt-on-error main.tex &&
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ~~~
+
+## Lean proof of Theorem 1
+
+[`lean/`](lean/README.md) contains a complete proof of Theorem 1 in Lean 4 with Mathlib, including the Gibbs states in infinite volume and the statements without disclinations. [`lean/Melting/Statement.lean`](lean/Melting/Statement.lean) contains the statement. The theorem depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. Theorem 2 has a written proof only.
+
+~~~sh
+cd lean
+lake exe cache get
+lake build
+lake env lean Audit.lean
+~~~
+
+This needs the Lean toolchain manager (elan) and network access for the Mathlib cache.
 
 ## Reproduce the checks
 
@@ -78,4 +93,4 @@ For position, reserve half the current cost for the minimum length $r$ and sum t
 
 ## Licenses
 
-The paper and its LaTeX source are licensed under [CC BY 4.0](LICENSE-paper.md). The verification programs, reference output and repository documentation are licensed under the [Apache License 2.0](LICENSE).
+The paper and its LaTeX source are licensed under [CC BY 4.0](LICENSE-paper.md). The Lean project, the verification programs, reference output and repository documentation are licensed under the [Apache License 2.0](LICENSE).

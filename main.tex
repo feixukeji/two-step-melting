@@ -62,6 +62,7 @@ $w_0$ we obtain the leading sixfold exponent $18/(\pi A\beta w_0)$,
 with exponentially small relative error, where $A$ is the cell area.
 We also determine the long-wavelength Burgers structure factor and prove
 that the response to an infinitesimal shear vanishes.
+The theorem on the three temperature intervals is also proved in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -2351,7 +2352,54 @@ Theorem~\ref{fine}.
 
 
 \clearpage
-\section{Numerical checks and open questions}
+\section{Formal proof, numerical checks and open questions}
+\subsection{A formal proof of Theorem~\ref{three}}\label{formal}
+The directory \texttt{lean/} contains a proof of Theorem~\ref{three} in
+Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}. It has no unproved
+hypotheses and includes the infinite-volume states and the statements
+for the crystal without disclinations. Theorem~\ref{fine} has a written
+proof only. The model is defined in \texttt{Melting/Model.lean} on top of
+the formal crystal of \cite{Sun}. The file \texttt{Melting/Statement.lean}
+states the theorem as the proposition \texttt{Theorem1}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Paper & Lean\\
+\midrule
+Theorem~\ref{three} & \texttt{two\_step\_melting : Theorem1}\\
+\eqref{gauge}, \eqref{localQ}, \eqref{energy} & \texttt{gaugeM}, \texttt{gaugeN}, \texttt{Q}, \texttt{energy}\\
+\eqref{angles}, \eqref{observ} & $\Omega$, \texttt{theta}, \texttt{pos}\\
+Solid, hexatic and liquid bounds & \texttt{Solid}, \texttt{Hexatic}, \texttt{Liquid}\\
+\eqref{thresholds} & \texttt{m}, \texttt{o}, $\beta$\texttt{liq}, $\beta$\texttt{ord}\\
+Gibbs states, translations, rotations & \texttt{Gibbs}, \texttt{TI}, \texttt{Broken}\\
+Section~\ref{comparison} & \texttt{comparisons}\\
+Section~\ref{blocksec} & \texttt{u}\\
+Sections~\ref{separation}--\ref{lower} & \texttt{l}\\
+Section~\ref{liquid} & \texttt{Hot.liquid}\\
+Section~\ref{boundaries} & \texttt{volume}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal proof takes a different route in four places.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item The triangular blocks of Section~\ref{blocksec} are reached by repeated
+halving of edges. The cluster expansion is replaced by a finite recursion that
+deletes one site at a time from the partition function.
+\item The complex shift in Section~\ref{shift} is made in an integrated identity
+for translations of an analytic function.
+\item The comparison in Section~\ref{liquid} fixes the angular gauge by adding
+squares on a spanning forest, without a limit in an auxiliary parameter.
+\item In Section~\ref{boundaries} the angular coordinate used for weak limits is
+continuous. The representative in a half-open interval is taken after the limit.
+For nested boxes the difference of two interior samples is corrected by a
+gauge transformation in the larger box before the samples are exchanged.
+\end{itemize}
+The project has 342 modules and about $38{,}800$ lines, of which 97 modules come
+from the formal proof in \cite{Sun}. The theorem depends only on the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
 \subsection{Finite checks}
 The proofs use no numerical input. At $k=0.0005(0.8,0.6)$ and $w_0=1$
 the free symbol gives $4.00000049$ for $|k|^2$ times the inverse quadratic
@@ -2461,6 +2509,14 @@ arXiv:1711.04720v1 (2017).
 J.~M. Kosterlitz and D.~J. Thouless.
 \doi{10.1088/0022-3719/6/7/010}{Ordering, metastability and phase transitions in two-dimensional systems}.
 J. Phys. C \textbf{6} (1973), 1181--1203.
+\bibitem{Mathlib}
+The mathlib Community.
+\doi{10.1145/3372885.3373824}{The Lean mathematical library}.
+Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020), 367--381.
+\bibitem{Lean}
+L.~de Moura and S.~Ullrich.
+\doi{10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}.
+Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer (2021), 625--635.
 \bibitem{NH}
 D.~R. Nelson and B.~I. Halperin.
 \doi{10.1103/PhysRevB.19.2457}{Dislocation-mediated melting in two dimensions}.

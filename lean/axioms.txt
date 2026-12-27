@@ -1,0 +1,7 @@
+Melting.two_step_melting : Melting.Theorem1
+'Melting.two_step_melting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Melting.comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Melting.u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Melting.l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Melting.Hot.liquid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Melting.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
