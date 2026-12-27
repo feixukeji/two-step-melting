@@ -1,0 +1,2481 @@
+% Copyright 2026 Xulei Sun. CC BY 4.0.
+\documentclass[a4paper,11pt]{article}
+\usepackage[width=164mm,height=243mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[pdfencoding=auto,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{18,84,101}
+\hypersetup{pdftitle={Two-step melting of a two-dimensional crystal},
+ pdfauthor={Xulei Sun},colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\linespread{1.06}
+\raggedbottom
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=6000
+\widowpenalty=6000
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\C}{\mathsf C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two-step melting of a two-dimensional crystal\par}
+\vspace{10pt}
+{\large Xulei Sun}\\[2pt]
+Yale University \quad \href{mailto:xulei.sun@yale.edu}{\texttt{xulei.sun@yale.edu}}
+\end{center}
+\begin{abstract}
+We prove solid, hexatic and liquid correlation bounds on three open
+temperature intervals of one triangular lattice crystal. Dislocations and
+disclinations interact through a local quadratic energy. On heating, positional
+correlations go from power bounds to exponential decay. Orientational
+correlations go from long-range order through power bounds to exponential
+decay. The two orientational thresholds are strictly separated.
+With disclinations forbidden, the Ariza--Ortiz crystal is hexatic at small
+inverse temperature $\beta$ even if the dimensionless dislocation core
+cost is held at an arbitrarily large finite value. At fixed core stiffness
+$w_0$ we obtain the leading sixfold exponent $18/(\pi A\beta w_0)$,
+with exponentially small relative error, where $A$ is the cell area.
+We also determine the long-wavelength Burgers structure factor and prove
+that the response to an infinitesimal shear vanishes.
+\end{abstract}
+
+\section{Introduction}
+
+The Kosterlitz--Thouless--Halperin--Nelson--Young theory of melting
+\cite{KT,HN,NH,Young} separates the loss of lattice order into two events.
+A dislocation changes the registry of lattice rows. A disclination rotates
+a frame carried around it. In the proposed solid,
+phonons already reduce positional order to a power law, but distant bonds
+remain aligned. Unbinding of dislocations destroys the positional power law.
+Bond orientation still has power-law correlations. This is the hexatic phase.
+Unbinding of disclinations then destroys the remaining power law.
+
+Can both changes be seen in Gibbs correlations of a single crystal as only
+its temperature varies? We prove that they can. The distinction is visible
+already in boxes with a fixed exterior. In particular, there is an interval
+of positive length on which the orientation has neither long-range order
+nor exponential decay. The estimates also give infinite-volume Gibbs states.
+
+\subsection{Background and scope}
+The scalar binding problem has a rigorous solution for several Abelian
+models \cite{FS,KP}. A dislocation has a vector charge. Two dislocations
+interact through their directions as well as their separation \cite{Young}.
+A further difficulty is that a disclination changes the reference point
+for measuring a Burgers vector. A model with independent gases would miss
+this relation.
+
+Ariza and Ortiz developed a discrete description of crystal elasticity and
+slip \cite{AO}. Giuliani and Theil \cite[Theorems 3.1 and 3.3]{GT} proved
+low-temperature positional order in three dimensions and computed energies
+for prescribed defects in two dimensions. In the planar triangular model
+with slips, low-temperature orientational order and two-sided positional
+power bounds are known \cite[Theorem 1]{Sun}. In related settings, He
+\cite[Theorem 1.1]{He} reports rotational symmetry breaking at high
+fugacity for continuum hard disks. Bai \cite[Theorems 1 and 2]{Bai}
+reports low-temperature rigidity and dual-field delocalization for a
+vector Coulomb gas on a torus with at most one unit dislocation per site.
+
+Dietel and Kleinert \cite{DK} already used integer plastic fields on a
+triangular lattice to allow both defects. They studied melting by comparing
+low- and high-temperature expansions. Zhai and Radzihovsky \cite{ZR}
+derived the two stages from a renormalization group analysis of two
+cosine terms. We are not aware of a previous proof of all three sets of
+correlation bounds below for fixed parameters of a crystal with both
+defects coupled in the energy.
+
+We use linearized elasticity. The angular quantum of a disclination is
+$\sqrt3$ in the units of infinitesimal rotation, and we measure orientation
+at its fundamental frequency $2\pi/\sqrt3$. The core energies are chosen
+to satisfy the estimates. We do not characterize the behavior in the gaps
+between the three temperature intervals.
+
+\subsection{Model and observables}
+Set
+\[
+ b_1=(1,0),\quad b_2=(1/2,\sqrt3/2),\quad b_3=b_2-b_1,\qquad
+ \T=\Z b_1+\Z b_2,\quad A=\sqrt3/2.
+\]
+Here $\T^*=\{v:v\cdot\T\subset 2\pi\Z\}$. Let $J$ rotate counterclockwise
+by a right angle and put $R=\sqrt3 J$. Give each nearest-neighbor bond one
+positive direction $e=ij$ with $a_e=j-i$ among $b_1,b_2,b_3$.
+Write $d$ for head minus tail and $\C$ for the counterclockwise sum around
+a triangular face. Its transpose $\C^*$ takes the left face minus the right.
+Evaluate edge formulas in the positive direction before using the signs
+in a circulation. Norms count each bond once.
+
+The displacement $u_i$ is real and two-dimensional. The slip $\sigma_e$
+belongs to $\T$. An integer $s_e$ records the change of angular lift when
+crossing a bond. Define
+\begin{equation}\label{fields}
+ B=du-\sigma,\quad (PB)_e=a_e\cdot B_e,\quad q=-\C B,\qquad
+ c=\C s,\quad b=-\C\big(B+(Rj\,s_e)_e\big).
+\end{equation}
+The scalar $PB$ measures bond extension. The disclination charge is $c_f$.
+The Burgers vector referred to the origin is $b_f$. To measure it locally,
+choose the lexicographically first vertex $o_f$ in lattice coordinates.
+The local Burgers vector and energy are
+\begin{align}
+ Q_f&=b_f+Ro_f c_f=q_f-\sum_{e\subset f}\C_{fe}R(j-o_f)s_e ,
+ \label{localQ}\\
+ \HH&=\tfrac12\norm{PB}^2+w_0\norm{Q}^2+E_d\norm{c}^2,
+ \qquad K=\beta w_0,\quad D_d=\beta E_d .\label{energy}
+\end{align}
+Both core costs are positive and $\beta$ is inverse temperature. The choice of $o_f$ is part of the energy and
+can break point group symmetry. Changing one $s_e$ changes the cross term
+with $q_f$ on incident faces. There is also a constraint on the total $Q$
+carried by a pair of disclinations, derived in Section~\ref{coordinates}.
+
+Why is this angular unit compatible with slip? A change of angular lift by $t$
+at a site must add a lattice vector $tJa_e$ on each outgoing bond.
+Already $tJb_1=m b_1+n b_2$ requires $2m+n=0$ and $t=n\sqrt3/2$.
+The smallest positive choice works in all directions since
+$Rb_1=2b_2-b_1$ and $Rb_2=b_2-2b_1$. In particular $Q_f\in\T$.
+The two integer changes of variables are
+\begin{equation}\label{gauge}
+ \begin{aligned}
+ u&\longmapsto u+m,&\sigma&\longmapsto\sigma+dm,\quad m_i\in\T,\\
+ s&\longmapsto s+dn,& B_e&\longmapsto B_e+Ra_e n_i,\quad n_i\in\Z .
+ \end{aligned}
+\end{equation}
+The second line changes $\sigma$ at fixed $u$. The field inside the last
+curl in \eqref{fields} gains $d(Rx n_x)$. Both changes preserve $PB,Q,c$.
+Rigid translations and $u_x\mapsto u_x+tJx$ for real $t$ also preserve
+the energy when applied to the boundary as well.
+
+Use both ends of a bond to define the orientation,
+\begin{equation}\label{angles}
+ H_{e,i}=Ja_e\cdot B_e,\quad H_{e,j}=H_{e,i}+\sqrt3 s_e,\quad
+ \Omega_x=\tfrac16\sum_{e\ni x}H_{e,x},\qquad g=d\Omega-\sqrt3s .
+\end{equation}
+The second line of \eqref{gauge} adds $\sqrt3 n_x$ to $\Omega_x$.
+Thus $g$ is invariant and $\C g=-\sqrt3 c$. A uniform real rotation
+adds $t$ to $\Omega$. Put $p=2\pi/\sqrt3$ and measure
+\begin{equation}\label{observ}
+ G_\theta=\E\cos p(\Omega_x-\Omega_y),\qquad
+ G_v=\E\cos\big(v\cdot(u_x-u_y)\big),\quad 0\ne v\in\T^* .
+\end{equation}
+In angular coordinates $\theta_x=\pi\Omega_x/(3\sqrt3)\bmod\pi/3$ the
+first character is sixfold. The phase $6\Omega_x$ itself would depend on
+the lift. When $c=0$ we can set $s=0$ uniquely. Then $\Omega=\omega$,
+the bond rotation of the Ariza--Ortiz crystal, and we also use
+$G^{0}_\alpha=\E_{c=0}\cos\alpha(\omega_x-\omega_y)$ for real $\alpha$.
+Write $G_v^0$ for the position correlation in this sector, with the
+frequency type distinguishing the two subscripts.
+
+Take a finite parallelogram $\Lambda$ of lattice sites with sides along
+$b_1,b_2$. A bond or face is active if it has a vertex in $\Lambda$.
+Set exterior displacements and inactive bond fields to zero. Use
+$e^{-\beta\HH}$ times Lebesgue measure in $u$ and counting measure in
+$\sigma,s$, counting each orbit of \eqref{gauge} once, with $m,n$ zero
+outside. Section~\ref{coordinates} gives explicit coordinates.
+
+\subsection{Results}
+Fix $0<\delta\le1$ and call a pair in the bulk if $r=|x-y|\ge1$ and
+both distances to the exterior are at least $\delta r$.
+All bounds are uniform over such pairs and boxes. Power bounds mean
+$c(2+r)^{-a_2}\le G\le C(2+r)^{-a_1}$ with $0<a_1\le a_2<\infty$.
+Exponential decay means $G\le Ce^{-cr}$. Constants may depend on the
+parameters, character and $\delta$. Define
+\begin{equation}\label{thresholds}
+ m_F=\lim_{l\to\infty}\inf_{r\ge l}\frac{-\log G_F}{r},\quad
+ o=\lim_{l\to\infty}\inf_{r\ge l}G_\theta,\quad
+ \beta_{\rm liq}=\sup\{\beta:m_\theta>0\},\quad
+ \beta_{\rm ord}=\inf\{\beta:o>0\}.
+\end{equation}
+Each infimum over pairs includes the box. We use the same conventions
+with the appropriate correlations in the sector $c=0$.
+
+\begin{thm}[Two-step melting]\label{three}
+For some fixed finite $w_0,E_d$ there exist $0<v_h<u_*<2u_*<v_s<\infty$
+with the following bounds in order of increasing temperature.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+ & Inverse temperature & Position $G_v$ & Orientation $G_\theta$\\
+\midrule
+Solid & $\beta>v_s$ & power bounds & $\ge1/2$\\
+Hexatic & $u_*<\beta<2u_*$ & exponential decay & power bounds\\
+Liquid & $0<\beta<v_h$ & exponential decay & exponential decay\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite-box correlations are positive and nondecreasing in $\beta$
+at fixed costs. The orientational boundaries satisfy
+\[
+ 0<v_h\le\beta_{\rm liq}\le u_*<2u_*\le\beta_{\rm ord}\le v_s<\infty .
+\]
+In each interval a translation-invariant Gibbs state satisfies the same
+bounds for all pairs. In the solid it breaks continuous rotations.
+
+With disclinations forbidden, every fixed $w_0>0$ gives a solid at low
+temperature and a hexatic at high temperature. For each finite $K>0$
+the hexatic bounds also hold for $w_0=K/\beta$, $0<\beta\le b(K)$,
+with $b$ bounded away from zero on bounded $K$ intervals. Here the angular power
+bounds hold for every fixed $\alpha\ne0$ in $G_\alpha^0$.
+\end{thm}
+
+Here and below, an orientational boundary refers to a correlation
+criterion. The theorem makes no assertion about free energy singularities.
+In particular it gives no universal jump of an elastic constant.
+
+For finer estimates in the sector $c=0$, let $N=|\Lambda|$ and write
+$p_f$ for the center of face $f$. Define
+\[
+ \widehat q(k)=\sum_f e^{ik\cdot p_f}q_f,\qquad
+ S_\Lambda(k)=N^{-1}\E_{c=0}[\widehat q(k)\widehat q(k)^*].
+\]
+For a matrix $F$ replace $(PB)_e$ by $(PB)_e+s\,a_e\cdot Fa_e$
+on active edges and put $f_{\Lambda,F}(s)=-(\beta N)^{-1}\log Z(s)$.
+
+\begin{thm}[High temperature without disclinations]\label{fine}
+Fix $w_0>0$. For sufficiently small $\beta>0$ put
+$\eps=C_{w_0}e^{-c_{w_0}/\beta}$ and $\eta_0=18/(\pi A w_0\beta)$.
+Then
+\begin{align}
+ 0<G_v^0&\le C_{w_0}\exp[-c_{w_0}\min(r,d_x+d_y)/\beta],
+ \quad d_x=\dist(x,\Lambda^c),\label{posfine}\\
+ c_{\beta,w_0}(2+r)^{-\eta_0}
+ &\le G_6^0\le C_{\beta,w_0,\delta}(2+r)^{-(1-\eps)\eta_0} .
+ \label{six}
+\end{align}
+Only the upper bound in \eqref{six} requires bulk clearance.
+For increasing equal-side boxes, $\lim_{\Lambda} f_{\Lambda,F}''(0)=0$
+for every $F$. At each sufficiently small $k\ne0$ the limit
+$S(k)=\lim_\Lambda S_\Lambda(k)$ exists and
+\begin{equation}\label{spec}
+ S(k)=\frac{\chi_\beta}{\beta w_0}\frac{kk^t}{|k|^2}+o(1)
+ \quad(k\to0),\qquad 1-\eps\le\chi_\beta\le1 .
+\end{equation}
+The transverse component is $O_{w_0}(|k|^2/\beta)$.
+\end{thm}
+
+Formula \eqref{six} determines the common leading term of the lower
+and upper logarithmic slopes as $\beta\downarrow0$. A unique slope at
+fixed $\beta$ remains open. Equation~\eqref{chi} gives a convergent
+formula for $\chi_\beta$. The volume limit in \eqref{spec} matters since
+$S_\Lambda(0)=0$ by neutrality. In contrast, the strain derivative is
+taken in finite volume. In particular the shear response vanishes in
+the order of limits in which it is positive at low temperature
+\cite[Theorem 1]{Sun}.
+
+
+\subsection{How the bounds fit together}
+The two defect fields in \eqref{fields} give an elementary way to separate
+three questions about melting. Does the crystal remember a translation?
+Can a slowly varying rotation fluctuate over arbitrarily many scales?
+Can defects of the angular field itself destroy the resulting power law?
+We describe the comparisons that answer these questions.
+
+\paragraph{Choosing opposite comparisons for the same correlation.}
+Fix a path from $y$ to $x$. The positional phase is the sum of $v\cdot B$
+along it, modulo $2\pi$. The angular phase is the sum of $p g$ modulo
+$2\pi$. Both are real linear functions inside a cosine. In coordinates
+where the measure is a Gaussian restricted to a product of a vector
+space and a lattice, one can compare every such cosine at once.
+
+Indeed, take two copies. Conditional on the parities of the lattice
+coordinates, their half-sum and half-difference are independent and have
+the same law. The covariance of a cosine with a square becomes a negative
+sum of squares. Increasing any quadratic cost therefore increases the
+correlation. A similar argument lets us impose additional lattice
+constraints. These signs are useful even when two quadratic forms
+differ in many matrix entries.
+
+For the hexatic upper bounds we exclude disclinations. For the lower
+bound we instead let the distortion $B$ range over real bonds. This
+removes slip quantization but keeps integer angular defects. Longitudinal
+and transverse fluctuations of $Q$ can now be integrated out together.
+For the solid, relaxing the slips would lose the very order we seek.
+We keep both charges and estimate their characteristic function. In
+the liquid a real auxiliary angle allows us to raise the action to a
+sum of independent bond squares before imposing the lattice constraints.
+The remaining integer currents must carry the two sources to one another
+or to the boundary.
+
+\paragraph{Why a block can disorder position.}
+Suppose first that disclinations are absent. For small $\beta$ at fixed
+$w_0$, the Gaussian on the bonds is broad even in the directions
+penalized by the curl. Its periodization has tiny nonconstant Fourier
+coefficients. Integrating the site variables forces the corresponding
+reciprocal lattice currents to conserve charge. The length needed to
+transport a positional source then gives exponential decay.
+
+For fixed large $K$ this argument fails on one triangle. A nonzero unit
+Burgers vector has weight $e^{-K}$, independent of how small $\beta$ is.
+Instead, sum the distortion along the sides of a large triangle. The curl
+of these three sums is fixed by the total charge inside. Choose an
+extension into the triangle that realizes every division of this charge
+among the elementary faces. A constant infinitesimal rotation extends
+with zero stretch. This last property lets us pay for the entire
+extension by the coarse stretch and the fine core energies. The price
+may grow with the side length, but we choose that length first.
+
+The resulting upper comparison contains a convolution of many lattice
+Gaussians on each large triangle. Even rare charges give a broad sum.
+A local central limit theorem makes this statement useful without a
+Debye screening theorem for a vector gas. There is a qualification.
+The total charge seen by a triangle can be arbitrarily far from zero.
+We tilt the one-face distribution so its new mean agrees with the local
+center. Moving that mean through a lattice period just translates the
+tilted law. This gives uniform control, including in the tails.
+The linear term of the tilt is large. We cancel it by solving for the
+centers simultaneously on neighboring faces.
+
+\paragraph{Why orientation decays more slowly.}
+A constant rotation is a gradient and costs no bulk energy. A rotation
+of size $\log r$ near one source can be turned off gradually over distance
+$r$ for energy of order $\log r$. An imaginary shift by a small multiple
+of this field decreases the modulus of the character to first order
+in the multiple. The Gaussian cost is quadratic. The balance gives an
+upper power bound. The same soft mode gives a logarithmic variance and
+a lower power bound in the real Gaussian comparison.
+
+One has to justify this shift after summing the integer variables.
+The expansion is local, but the height of the proposed imaginary shift
+diverges. Each connected term can subtract its own constant rotation.
+Only the variation across its support matters. In the block estimate we
+first pin everything outside a hexagon of size comparable to the source
+separation. We can then discard the tail of the logarithm of the
+partition sum with a power-small error. When computing the leading
+exponent, even a logarithmic loss in the radius of the shift is
+inconvenient. We group the currents according to the smallest inner
+radius at which the shift is safe. The weights of those groups have an
+exponential tail.
+
+\paragraph{Keeping disclinations paired in the estimates.}
+After the real relaxation, a lower power bound still has to survive the
+sum over integer $c$. On a disk of radius $r$ a constant test potential
+detects the sum of $c$. Turning it off in an annulus costs order one
+in squared first derivatives and order $r^{-2}$ in squared second
+derivatives. These costs enter with factors $K^{-1}$ and $\beta^{-1}$.
+Thus a large $K$ suffices on scales above a multiple of $\sqrt{K/\beta}$
+if we use $K$ as our target stiffness. We can fix a smaller target once
+and for all. The angular core cost pays for the smaller scales.
+This is what allows the two comparisons for the hexatic to overlap.
+
+In the solid the test must also detect a nonzero net Burgers vector.
+An affine potential does this. Its slope measures the Burgers vector
+and its intercept measures the disclination charge. The second
+differences of its cutoff give a discrete equilibrium stress. The
+first differences and the potential itself give the two face tests.
+An exact identity relates their work to the bond extensions.
+
+The separation expansion of Fr\"ohlich and Spencer \cite{FS,KP} supplies
+many annuli around nonneutral subsets of a charge configuration.
+A lower bound on each cluster energy alone would allow different
+clusters to cancel. We need a lower bound on the energy of every real
+linear combination of the cluster minimizers. Following the stress
+construction for slips \cite{Sun}, we change the potential around
+smaller neutral clusters inside an annulus. We make it affine in the
+solid and constant in the relaxed problem. This both cancels the work
+on a smaller cluster and leaves room for its own tests. Controlling
+the sum of the costs of these changes gives disjoint tests of bounded
+norm. Squaring their readings gives the required Gram matrix bound.
+In a Gaussian representation this bound supplies independent
+fluctuations to damp the cluster cosines. What remains is a positive
+measure to which Jensen's inequality applies.
+
+\section{Coordinates and local estimates}\label{coordinates}
+Write $E,\F$ for the active bonds and faces. All fields on them are
+extended by zero. The active dual graph has vertices $\F$ and links
+crossing $E$. It is connected since the hexagons around neighboring
+interior vertices share links. The exterior vertex graph is connected
+as well. The complete constraints on the charges are
+\begin{equation}\label{neutral}
+ \sum_f c_f=0,\qquad \sum_f b_f=0,\qquad
+ \text{or equivalently}\quad \sum_f c_f=0,\quad
+ \sum_f Q_f=\sum_f Ro_f c_f .
+\end{equation}
+Indeed, every active edge cancels in the two total circulations.
+Conversely, route $c$ from leaves to root on a spanning tree of the
+dual graph to obtain $s$. Route $b$ in the same way to obtain
+$\sigma-(Rj\,s_e)_e$. Both operations are linear and preserve the
+lattices. Two realizations of $s$ differ by a closed field on the plane.
+Filling finite loops by triangles gives a potential, constant on the
+exterior, which we set to zero there. Apply \eqref{gauge} to identify
+the two realizations. The remaining difference of slips is again a
+gradient. This proves the assertion and gives one representative per
+charge pair with $u$ integrated over its full real space. The argument
+also works over the reals. In particular $c=0$ restores exactly the
+quadratic-core model of \cite{Sun}. For $c=1,-1$ on two faces the total
+$Q$ is $R$ times the separation of their base vertices.
+
+Alternatively fix just the tree representative of $s$. Write
+$z=u\bmod\T$, take Haar probability for each interior $z$, and sum over
+$B_e\bmod\T=dz_e$ independently on the active edges. This is Haar
+measure up to a constant on
+\[
+ \cB=d\R^{2\Lambda}+\T^E .
+\]
+To see the product coordinates, identify all exterior vertices and
+choose a spanning tree of the resulting graph. On the tree take arbitrary
+real increments, and integrate them from the exterior root. Off the tree
+take the resulting gradient plus independent lattice vectors. The
+change from site potentials to tree increments is triangular in tree
+order. Summing their possible lifts unfolds the site integrals.
+
+\begin{lem}\label{local}
+There is a bounded finite-range linear expression for $g$ in $PB,Q,c$.
+In particular
+\begin{equation}\label{gest}
+ \norm{g}^2\le C\big(\norm{PB}^2+\norm Q^2+\norm c^2\big).
+\end{equation}
+The same estimate holds for the collection of $H_{e,x}-\Omega_x$.
+On the tree section of $s$ the energy is positive definite in the
+real bond and tree variables.
+\end{lem}
+\begin{proof}
+On a face use the real version of the second line of \eqref{gauge} to
+annul two values of $s$. The third is $\pm c_f$. Now $(\C B)_f$ is
+a linear combination of $Q_f,c_f$ with bounded coefficients. Write
+$B_e=(PB)_e a_e+H_{e,i}Ja_e$. The three oriented directions sum to
+zero and any two form a basis. Subtracting a common $H$ leaves a
+two-by-two invertible system for the other two differences. Converting
+from tail to head costs at most $\sqrt3|c_f|$. Differences at a common
+vertex are invariant under the change of lift, so the expressions hold
+in the original field. Go around the star in at most six steps and use
+$H_{e,j}-H_{e,i}=\sqrt3 s_e$. Each input occurs a bounded number of times.
+This proof includes exterior stars.
+
+If all three energy fields vanish, $c=0$ forces $s=0$ on the section.
+The transverse components then agree on adjacent bonds and vanish by
+propagation from the exterior. This proves definiteness and hence
+finiteness of the partition sum and all polynomial moments.
+\end{proof}
+
+\section{Gaussian comparisons and two elementary estimates}\label{comparison}
+\subsection{Two copies}
+On a product of a vector space and a lattice, or its invertible linear
+image, use Haar measure times $\exp(-X^t H X/2)$, $H>0$ on the real
+span. Let $\mathcal L$ be the annihilator in this span, with $2\pi$
+in the pairing. For any row $F$, Gaussian integration in the real
+variables and the Fourier series of the periodized Gaussian give
+\begin{equation}\label{poisson}
+ \E e^{iFX}=
+ \frac{\sum_{j\in\mathcal L}e^{-(j+F)^t H^{-1}(j+F)/2}}
+      {\sum_{j\in\mathcal L}e^{-j^t H^{-1}j/2}}
+ \ge e^{-FH^{-1}F^t/2},\qquad
+ \E e^{FX}\le e^{FH^{-1}F^t/2}.
+\end{equation}
+We identify rows with their transposes in sums. The Fourier coefficients
+are obtained by unfolding a cell. They are absolutely summable. Pairing
+$j,-j$ gives a hyperbolic cosine in the first bound. Completing the
+square gives phases of modulus one in the second.
+
+For independent copies $X,X'$ put $a=(X+X')/2$, $b=(X-X')/2$.
+Their discrete parts lie in the same coset of the lattice in its
+half-lattice. Conditional on that coset the variables are independent
+with common weight $e^{-a^tHa}$. Thus $\E h(a)h(b)\ge0$ for real $h$.
+Use the covariance formula with one half the product of the two
+differences. The cosine difference is $-2\sin(Fa)\sin(Fb)$ and the
+difference of squares is $4(La)(Lb)$. It follows that
+\begin{equation}\label{cov}
+ \Cov(\cos FX,(LX)^2)\le0,\qquad
+ \Cov(\cos FX,\cos LX)\ge0 .
+\end{equation}
+Increasing the quadratic form increases each cosine expectation by
+differentiation. This proves monotonicity in $\beta,w_0,E_d$ separately
+and allows $E_d\to\infty$ by domination.
+
+Restricting a real product coordinate to a full lattice also increases
+each expectation. Add to the log density $\lambda\sum_L\cos LX$ for
+a reciprocal basis on that coordinate. In two copies the extra factor
+is $\prod_L\exp(2\lambda\cos La\cos Lb)$. Its absolutely convergent
+expansion for $\lambda\ge0$ gives a positive sum of products of identical
+functions. Hence \eqref{cov} still holds. Normalize the periodic weight
+to mass one per cell. As $\lambda\to\infty$ it concentrates at the lattice
+points, and the suprema of the Gaussian on the cells are summable after
+integration in the remaining coordinates. Pinning coordinates to zero
+works by an increasing quadratic penalty, with rescaling by the square
+root of the penalty for real coordinates. In particular relaxing the
+off-tree lattice coordinates of $\cB$ to arbitrary real values gives a
+lower bound. We retain the same linear phase when doing so.
+
+\subsection{Projecting a path}\label{path}
+Take an integer path $l$ from $y$ to $x$ of length at most $2r$.
+Project it in full-plane $\ell^2$ onto $\ker\C$ to obtain $l_0$.
+Then $l-l_0=\C^*\psi$ for a real face potential. Indeed the difference
+lies in the closure of $\ran\C^*$, so every finite dual loop integral
+vanishes. Integrate along dual paths. With $d_{xy}$ the lattice
+coordinates of $x-y$,
+\begin{equation}\label{pathbound}
+ \norm{l_0}^2=\int_{[-\pi,\pi]^2}
+ \frac{|1-e^{ik\cdot d_{xy}}|^2}
+ {|e^{ik_1}-1|^2+|e^{ik_2}-1|^2+|e^{i(k_2-k_1)}-1|^2}
+ \frac{d^2k}{(2\pi)^2}\le C\log(2+r).
+\end{equation}
+The two face equations at nonzero frequency leave just the gradient
+direction, so $d^*l$ determines the projection. Bound the numerator by
+$\min(4,Cr^2|k|^2)$ and the denominator below by $c|k|^2$.
+For $s=0$, $\omega_x-\omega_y=\ip{l_0}{d\omega}$. The real Gaussian
+variance of this test is bounded by $C(\beta^{-1}+K^{-1})\norm{l_0}^2$
+by \eqref{gest} and the dual norm formula
+$FH^{-1}F^t=\sup_{X\ne0}|FX|^2/(X^tHX)$. Thus \eqref{poisson} gives
+the lower power bound for $G_\alpha^0$ at every positive temperature.
+
+\subsection{A bound for connected expansions}\label{tree}
+We give the counting estimate used in both upper bounds. A polymer $P'$
+has a connected support of $n_{P'}\ge1$ edges, possibly with labels.
+Two are incompatible if they share a vertex, including self-incompatibility.
+Let $Z$ sum products of weights $w_{P'}$ over compatible subsets,
+including the empty set. Suppose $|w_{P'}|\le b_{P'}$ and
+\begin{equation}\label{small}
+ \sup_x\sum_{P'\ni x} b_{P'}e^{8n_{P'}}\le\rho\le1/8 .
+\end{equation}
+Then $\log Z$ is a sum over ordered lists of length $j\ge1$ of
+\[
+ \frac{1}{j!}\prod_{i=1}^j w_{P_i}
+ \sum_{\substack{L\text{ connected spanning}\\
+                  \text{subgraph of the incompatibility graph}}}(-1)^{|L|},
+\]
+where $|L|$ counts edges. For each term take the product of the $b$'s
+times the number of spanning trees divided by $j!$ as envelope.
+The sum of envelopes times $e^{4n}$ over lists touching one vertex is
+at most $\rho$, where $n=\sum n_{P_i}$.
+
+Indeed, expanding the compatibility indicators and grouping connected
+components gives the exponential identity as a formal series. Order the
+incompatibility edges and group connected graphs by their minimum
+spanning tree. For a given tree the optional edges are exactly those
+larger than every edge on the tree path between their endpoints. Thus
+each alternating sum in a group has modulus at most one. Mark a root
+$P'$ and include the factors $e^{4n}$. The sum of rooted trees of height
+at most $h+1$ is bounded by
+\[
+ b_{P'}e^{4n_{P'}}\exp\Big(\sum_{Q'\sim P'}T_h(Q')\Big)
+\]
+if $T_h$ bounds the preceding rooted sums. The exponential comes from
+allocating the remaining labels to unordered child trees with the
+factor $1/(j-1)!$. Induction gives $T_h(P')\le b_{P'}e^{5n_{P'}}$,
+since there are at most $2n_{P'}$ vertices. Marking any polymer at the
+given vertex proves the bound. Absolute convergence justifies the
+identity by scaling all weights from zero, then removing finite cutoffs.
+For real weights, or weights paired under conjugation, $Z>0$.
+Deleting all polymers touching $a$ vertices changes the logarithm by at
+most $\rho a$. All these estimates persist under further deletions.
+
+
+\section{The hexatic upper bounds at fixed core cost}\label{blocksec}
+In this section $s=0$. We prove that for $0<K\le K_0<\infty$ and
+$\beta$ below a positive threshold depending only on $K_0$, $G_v^0$
+decays exponentially and $G_\alpha^0$ has an upper power bound for
+each fixed $\alpha\ne0$. Constants in the bounds may depend on the
+parameters. The lower bound was proved in Section~\ref{path}.
+
+\subsection{A single source and a triangular block}
+Center a regular hexagon of side $mL$ at $x$ with lattice directions
+as sides, where $m=\lfloor\delta r/(3L)\rfloor$. The integer $L$ will
+be fixed independently of the box. We need only consider large $m$.
+Pin $B=0$ on bonds without an endpoint strictly inside the hexagon.
+This increases the correlations. In fact the graph to be pinned is
+connected on the noninterior vertices after identifying the original
+exterior. Each such vertex has a lattice ray going out along which a
+supporting linear functional does not decrease. Start a tree with a
+spanning tree of this graph, then extend it. In the coordinates of
+Section~\ref{coordinates} pinning sets precisely the corresponding
+real tree increments and remaining lattice differences to zero.
+It fixes the exterior $z$ to zero and annuls the star at $y$.
+It suffices to bound the single insertion at $x$, now the origin.
+
+Tile the hexagon by equilateral triangles of side $L$. On coarse edges
+take the oriented sums $T_e$ of $B$ along the sides, with zero values
+on the boundary. In coarse units keep the same operators $P,\C$,
+without dividing $T$ by $L$. Each coarse face $F$ contains $N=L^2$
+fine faces. On both lattices only perimeter bonds join boundary vertices
+within the hexagon, since the interior corner angle is $120^\circ$.
+In particular every face has at least two active edges. Coordinates are
+\begin{equation}\label{blockcoord}
+ T\in\cB_{\rm coarse},\qquad q_f\in\T,\quad
+ \sum_{f\subset F}q_f=-(\C T)_F,\qquad d\xi ,
+\end{equation}
+where the real potential $\xi$ vanishes at coarse vertices and outside
+the interior.
+
+Here is a section $B^0(T,q)$. On each fine edge of a coarse triangle
+put the positively oriented value of the parallel coarse side divided
+by $L$. This agrees across sides. The residual between $-q$ and the
+resulting curl sums to zero on each triangle. Route it on an internal
+dual tree, changing only edges off the sides. The resulting curl is
+lattice valued, so integration modulo $\T$ on the plane gives compatible
+site variables with zero exterior. The kernel of the data $T,q$ consists
+of closed fields with potential differences zero between coarse
+vertices, as claimed. Eliminate one charge per coarse face. All remaining
+charge coordinates are independent lattice coordinates and the group
+isomorphism preserves Haar measure up to a constant.
+
+Pin $\xi=0$ by Section~\ref{comparison}. The position at the origin
+modulo $\T$ is obtained by integrating $T$, and the rotation is now
+$\omega_0(T)/L$ since the six incident edges lie on sides. For a finite
+$M_L$ independent of $m$,
+\begin{equation}\label{extension}
+ \norm{PB^0}^2\le M_L\Big(\norm{PT}^2+\sum_f|q_f|^2\Big).
+\end{equation}
+On each face the kernel of the right side consists of a common rotation
+on the three sides and zero charges. Indeed zero curl makes all three
+transverse components equal. The section extends that rotation without
+residual. Bound the ratio on the unit sphere of the orthogonal complement
+in the local real data space subject to \eqref{blockcoord}. Take twice
+the larger constant for the two orientations, since each side is counted
+at most twice.
+
+Choose $\gamma>0$ small and $\beta M_L\le\min(\gamma,2)$. Raise the
+action using \eqref{extension} to
+\[
+ \tfrac12 T^t H T+(K+1)\sum_f|q_f|^2,\qquad
+ H=\gamma(P^*P+\C^*\C),\qquad 0<H\le7\gamma I .
+\]
+Here $\norm{\C}^2\le6$ by face and edge incidence, and positivity follows
+from Lemma~\ref{local}. Summing the fine charges gives the coarse
+Gaussian on $\cB_{\rm coarse}$ times $\prod_F W_N((\C T)_F)$, where
+\begin{equation}\label{conv}
+ W_N(b)=\PP(X_1+\cdots+X_N=b),\qquad
+ \PP(X_i=a)=Z_\kappa^{-1}e^{-\kappa|a|^2},\quad
+ a\in\T,\quad \kappa=1+K .
+\end{equation}
+The variables are independent. We used the evenness of the convolution.
+
+\subsection{A uniform tilted local limit estimate}\label{tilt}
+Put $\ell(h)=\log\E e^{h\cdot X_1}$, $\mu=\nabla\ell$,
+$V=\nabla^2\ell$. For real $h$ let $\PP_h$ denote tilting by
+$e^{h\cdot X_1-\ell(h)}$. Replacing $h$ by $h+2\kappa a$ translates
+the tilted variable by $a\in\T$. Thus all fixed centered moments are
+uniformly bounded and $c_\kappa I\le V\le C_\kappa I$ by full support
+and compactness. All estimates here can be made uniform on compact
+positive $\kappa$ intervals.
+
+Completing the square makes $\exp(\ell(h)-h\cdot h/(4\kappa))$
+periodic. Its normally convergent complex Gaussian sum has a positive
+minimum on a real period cell. In a fixed complex tube it stays in the
+right half-plane by uniform continuity on a slightly thickened cell.
+The logarithm of this periodic factor and all its fixed derivatives
+are bounded on a smaller tube. For each real $v$, strict convexity
+and coercivity of $\ell(h)-v\cdot h$ give a unique solution of
+$\mu(h)=v$. It has a uniformly analytic inverse near the real plane.
+Indeed at $h_0$ write
+$\mu(h_0+w)=\mu(h_0)+V(h_0)w+E(w)$ with
+$\norm{E'(w)}\le C_\kappa|w|$. The map
+$w\mapsto V(h_0)^{-1}(v-\mu(h_0)-E(w))$ contracts a fixed small ball
+into itself for $v$ in a uniform smaller ball about $\mu(h_0)$.
+Branches agree on real overlaps and hence on complex overlaps.
+Define
+\[
+ h(q)=\mu^{-1}(q/N),\quad I(q)=h(q)\cdot q-N\ell(h(q)),\qquad
+ a(h)=\frac{A}{2\pi\sqrt{\det V(h)}} .
+\]
+Complex products in analytic expressions are bilinear. Take the square
+root positive on the real plane. For $|\Im q|\le10$ and $N$ large,
+$I'=h$, $\norm{h'}\le C_\kappa/N$, $\norm{h''}\le C_\kappa/N^2$.
+The first two derivatives of $\log a$ are bounded in the $h$ tube
+after another fixed reduction.
+
+\begin{lem}\label{ll}
+For every $b\in\T$ and $|\Im q|\le10$, set
+\[
+ 1+u(b;q)=\frac{N W_N(b)}{a(h(q))}
+      \exp\{I(q)+h(q)\cdot(b-q)\}.
+\]
+Uniformly in $\Re q$,
+\begin{equation}\label{u}
+ |u(b;q)|\le \frac{C_\kappa}{N}(1+|b-\Re q|^2).
+\end{equation}
+\end{lem}
+\begin{proof}
+For real $q$ the left expression defining $1+u$ is $N/a(h)$ times
+the tilted point probability. Invert its centered characteristic
+function $\varphi_h(k)$ on the reciprocal Voronoi cell with measure
+$A\,d^2k/(2\pi)^2$. Away from a neighborhood of zero its modulus is
+uniformly below one. Equality would require $k\in\T^*$ by full support,
+and the centered laws range over a compact family. Near zero
+\[
+ \log\varphi_h(k)=-k^tVk/2+iP_3(k)+O_\kappa(|k|^4),\qquad
+ |\varphi_h(k)|\le e^{-c_\kappa |k|^2},
+\]
+with a real odd cubic $P_3$ of bounded coefficients. Put $t=\sqrt N k$.
+For $|t|\le N^{1/12}$ the Taylor remainder for the exponential gives
+\[
+ \varphi_h(t/\sqrt N)^N=e^{-t^tVt/2}
+ \left[1+iP_3(t)/\sqrt N+
+ O_\kappa\big((|t|^4+|t|^6)/N\big)\right].
+\]
+The rest of the rescaled integral is $O_\kappa(e^{-c_\kappa N^{1/6}})$.
+Multiply by $e^{-it\cdot(b-q)/\sqrt N}$. The sine against the leading
+Gaussian vanishes, and the cosine error is bounded by
+$|t|^2|b-q|^2/(2N)$. The cubic term only uses the sine, bounded by
+$|t||b-q|/\sqrt N$. The leading integral with the indicated measure
+is $a(h)$. This proves \eqref{u} and, by absolute integration before
+expansion, $|1+u|\le C_\kappa$ for real $q$.
+
+Now let $q_0=\Re q$, $h_0=h(q_0)$ and $d=|b-q_0|$.
+We have $h-h_0=O_\kappa(N^{-1})$ with real part $O_\kappa(N^{-2})$
+by expansion in the imaginary direction. The ratio of $1+u$ at the two
+centers is
+\[
+ (1+O_\kappa(N^{-1}))
+ \exp\{(h-h_0)\cdot(b-q_0)+O_\kappa(N^{-1})\}.
+\]
+Here $I'=h$ cancels the possibly unbounded real slope. For $d\le N$
+the change in $1+u$ is bounded by $C_\kappa(1+d)/N$. For $d>N$,
+the global real Hessian bound gives
+$\E_{h_0}\exp(v\cdot(\sum X_i-q_0))\le e^{C_\kappa N|v|^2/2}$.
+Optimize along $b-q_0$ to bound the point probability by
+$e^{-c_\kappa d^2/N}$. This absorbs the factor $N$ and the extra
+modulus $e^{C_\kappa(1/N+d/N^2)}$. It gives \eqref{u} on the remaining
+range.
+\end{proof}
+
+\subsection{Smoothing and simultaneous recentering}\label{smoothing}
+Fix a large absolute $t$, set $\gamma=1/(14t)$, $D=I-tH$, and let
+$\nu_0$ be the centered real Gaussian of covariance $H^{-1}D$.
+Adding independent noise of covariance $tI$ gives the Gaussian of
+precision $H$. Write $k_t(w)=A(2\pi t)^{-1}e^{-w\cdot w/(2t)}$.
+With Haar probability on interior site variables set
+\begin{equation}\label{smooth}
+ W(Y)=\int dz\sum_{T\bmod\T=dz}
+       \prod_{e\in E_{\rm coarse}} k_t(T_e-Y_e)
+       \prod_F W_N((\C T)_F) .
+\end{equation}
+The harmless constant per active edge cancels in ratios. For position
+insert $e^{iv\cdot z_0}$ inside this integral. For the row $G$ defined
+by $GT=\alpha\omega_0(T)/L$, the conditional law of $Y$ given the sum
+$T$ has mean $DT$ and covariance $tD$. This follows by completing the
+square pointwise in $T$, so it holds after restricting the sum to the
+group. Consequently the coarse angular expectation equals
+\begin{equation}\label{smoothchar}
+ e^{tGD^{-1}G^t/2}
+ \frac{\int e^{iGD^{-1}Y}W(Y)\,d\nu_0}{\int W(Y)\,d\nu_0}.
+\end{equation}
+
+In this subsection $q$ denotes the array of tilt centers.
+Apply $h$ face by face and solve
+\begin{equation}\label{center}
+ q=\C Y-t\C\C^*h(q),\qquad X=Y-t\C^*h(q),\qquad \C X=q .
+\end{equation}
+Use the maximum of the Euclidean block norms for $\ell^\infty$.
+For $\norm{\Im\C Y}_\infty\le1$ the first map contracts the closed
+tube $\norm{\Im q}_\infty\le2$ into itself when $6tC_\kappa/N<1/4$.
+Indeed the row and column sums of absolute entries of $\C\C^*$ are at
+most six and $h$ is real on real inputs. The iterates converge locally
+uniformly and give a holomorphic solution in the open tube. No bound on
+the real parts enters this argument.
+
+Use Lemma~\ref{ll} with $b=(\C T)_F$ in \eqref{smooth}. The cross
+term from $T-Y=T-X-t\C^*h(q)$ cancels the tilt exactly. Thus
+\begin{align}
+ W(Y)&=e^{S(Y)}Z(X),\label{fact}\\
+ S(Y)&=\sum_F\big[\log(a(h(q_F))/N)-I(q_F)\big]
+                -\tfrac t2\ip{\C^*h(q)}{\C^*h(q)} .\nonumber
+\end{align}
+Here $Z$ uses $k_t(T_e-X_e)$ and
+$1+u((\C T)_F;(\C X)_F)$ in place of the two factors in \eqref{smooth}.
+
+We record derivative estimates on a line $Y+zU$ in this tube. Primes
+on fields denote derivatives in $z$. Write
+$B_q=(I+t\C\C^*h'(q))^{-1}$, with $h'$ block diagonal. Then
+\[
+ q'=B_q\C U,\qquad
+ q''=-tB_q\C\C^*h''(q)[q',q'],\qquad X'=U-t\C^*h'(q)q'.
+\]
+In the Neumann series the term of order $l$ has row and column sums
+of block norms at most $4^{-l}$ and range at most $l$ face steps.
+It follows that $\norm{q'}_2\le2\norm{\C U}_2$,
+$\norm{q''}_1\le C_{\kappa,t}\norm{q'}_2^2$ and
+\begin{equation}\label{recenter}
+ |X'_e-U_e|\le\frac{C_{\kappa,t}}{N}
+ \sum_F e^{-c\dist(e,F)}|(\C U)_F|,\qquad
+ |S''|\le C_{\kappa,t}\norm{\C U}_2^2 .
+\end{equation}
+For the last estimate the derivative of $S$ without the logarithms
+is $-\ip{h(q)}{\C U}$ by \eqref{center}. Its next derivative uses only
+$h'$. The logarithms have bounded first and second derivatives in the
+centers, so their sum uses $\norm{q''}_1+\norm{q'}_2^2$. This cancellation
+is essential for a bound independent of $\Re Y$.
+
+\subsection{Local expansion and the position source}\label{objects}
+In the product defining $Z$ mark the faces where $u$ is selected.
+Cover all their active edges. On every uncovered edge sum first over
+the lifts of $dz_e$ to obtain
+\[
+ \sum_{T_e\bmod\T=dz_e} k_t(T_e-X_e)=1+\Delta_e,\qquad
+ |\Delta_e|\le\sum_{v\in\T^*\setminus\{0\}}e^{-t|v|^2/2+|v|}
+ \le Ce^{-ct}\quad (|\Im X_e|\le1).
+\]
+The equality with constant coefficient one follows by integrating
+over a cell. Select some uncovered edges to carry $\Delta$. Take the
+vertex-connected components of covered and selected edges, recording
+the marked faces and selected edges. Each marked face belongs to just
+one component and all its vertices are present. Sum the lifts on
+covered edges and integrate the interior $z$ on each component.
+This gives exactly the compatible-polymer sum of Section~\ref{tree}.
+For a polymer $P'$ with $l$ marked faces, $d$ selected edges and
+$n_{P'}\le3l+d$ support edges its weight satisfies
+\begin{equation}\label{poly}
+ |w_{P'}(X)|\le b_{P'}=(Ce^{-ct})^d(C_{\kappa,t}/N)^l
+ \quad\text{if }\max_{e\in P'}|\Im X_e|\le1 .
+\end{equation}
+In fact the imaginary part of a face center is at most three. In
+\eqref{u} bound $1+|b-\Re q|^2$ by a constant times the product of
+$1+|T_e-\Re X_e|^2$ on its active edges. Each edge appears at most
+twice. Its Gaussian lattice sum with fourth moment is bounded uniformly
+in the real center and in $z$, by translation into a cell. There are at
+most $3l$ such edges. The same envelope works with a position insertion
+on the real axis. Local uniform convergence gives holomorphy.
+
+Each uninserted weight is invariant under $X\mapsto X+df$ on its support
+for a real vertex field $f$ zero on the exterior. Translate $z$ by $f$
+modulo the lattice and reindex the lifts. All marked curls are unchanged.
+For complex multiples of this gradient the equality follows by analytic
+continuation. Along the gradient the centers $\C X$ stay fixed and the
+Gaussian sums converge normally for bounded imaginary shifts. In
+particular one may estimate each term in different local coordinates by
+subtracting a different gradient.
+
+There are at most $36^n$ connected supports of $n$ edges at a vertex,
+by traversing each edge both ways. There are at most $2^{3n}$ choices
+of decorations, since at most $2n$ faces are incident. Choose $t$
+large, then $N=L^2$ large, to obtain \eqref{small} with $\rho=1/8$
+and all preceding size conditions. This is possible since
+$b_{P'}\le\max(Ce^{-ct},(C_{\kappa,t}/N)^{1/3})^{n_{P'}}$.
+The choices work for $1\le\kappa\le1+K_0$, so
+$\beta\le\min(\gamma,2)/(1+M_L)$ suffices.
+
+With a position insertion the source must belong to a component or its
+Haar integral vanishes. If the component has no boundary vertex, a
+common translation of all its $z$ also kills the integral. Hence the
+source polymer reaches the boundary and has at least $cm$ edges.
+For fixed source polymer the other sum deletes its vertices. Its ratio
+to $Z$ is at most $e^{2\rho n_{P'}}$ on the real axis. Equations
+\eqref{small} and \eqref{poly} give an absolute bound $Ce^{-cm}W(Y)$
+on \eqref{smooth} with the insertion. Integrating proves the exponential
+position estimate.
+
+\subsection{The complex shift for orientation}\label{shift}
+Let $k=\lceil10\log(2+m)\rceil$. In the logarithm of $Z$ retain lists
+of total size $n\le k$, calling their sum $V_k$. On the real axis
+\[
+ |\log Z-V_k|\le Cm^2e^{-4k}.
+\]
+Thus replacing $W$ in the numerator of \eqref{smoothchar} by
+$\exp(S+V_k)$ costs at most $C_{\alpha,L,t}m^{-10}$ in the normalized
+answer. This uses the original positive denominator. The volume here
+is the pinned hexagon, regardless of how large the initial box was.
+
+Use $h_*=100k$, $M=m/10$ and assume $M>2h_*$. For coarse bond midpoints
+$p_e$ set
+\[
+ L_e^0=\lambda Ja_e[\log(M/\max(h_*,|p_e|))]_+,\qquad U=DL^0 .
+\]
+On each face subtract the rotation at one point before taking its curl.
+The oscillation of the cutoff logarithm on a unit neighborhood is
+$O((h_*+|p_e|)^{-1})$. Since $P L^0=0$ and $H$ has bounded range,
+for adjacent $F,e$,
+\begin{align}
+ |(\C L^0)_F|+|(HL^0)_e|+|(\C U)_F|
+ &\le C_t|\lambda|/(h_*+|p_e|),\label{loglocal}\\
+ (L^0)^tHL^0+\norm{\C U}^2
+ &\le C_t\lambda^2(1+\log m),\qquad
+ GL^0=\alpha\lambda\log(M/h_*)/L .\nonumber
+\end{align}
+The first line vanishes outside radius $M+5$. The second uses
+$O(1+s)$ bonds per annulus of unit width at radius $s$.
+
+Fix real $Y$. Solve \eqref{center} on $Y+zU$ only for $|z|\le2$.
+Take $|\lambda|$ small enough to stay strictly inside the curl tube.
+For a retained list choose a support vertex $v$ and set $s=|v|$.
+Its union is connected, of diameter at most $n\le h_*/100$.
+Throughout this support,
+\begin{equation}\label{dertwo}
+ |X'_e-U_e|\le C_{\kappa,t}|\lambda|/(h_*+s),\qquad
+ |X''_e|\le C_{\kappa,t}\lambda^2/(h_*+s)^2 .
+\end{equation}
+Indeed convolution by the exponential kernel of \eqref{recenter}
+preserves the bounds with denominators of powers one and two, since
+the ratio of the denominators is at most $(1+\dist)^2$ up to a constant.
+Apply this first to $q'$, then to $q''$, and differentiate $X'$ once
+more. These estimates are uniform even far outside the shift.
+
+If the list avoids the exterior, choose $f(w)=\lambda Jw
+[\log(M/\max(h_*,s))]_+$ at its vertices, extending by zero elsewhere.
+On its support $|U_e-(df)_e|\le C_t|\lambda|n/(h_*+s)$ by
+\eqref{loglocal} and the variation across the list. If it meets the
+exterior, $U$ vanishes throughout the support and we take $f=0$.
+By integrating \eqref{dertwo}, the imaginary parts of
+$X(Y+zU)-zdf$ on the support are at most
+$2C_{\kappa,t}|\lambda|n/(h_*+s)\le1/2$, reducing $|\lambda|$ if needed.
+
+Write $V$ for this one list term and $B_V$ for its tree envelope.
+View it now as a function of the independent local bond variables.
+After the subtraction it is bounded by $B_V$ throughout the local
+tube of width one. At the point just constructed use the one-variable
+Cauchy bounds in the two complex directions $X'-df$ and $X''$.
+For a nonzero direction $w$ use radius $1/(4\norm w_\infty)$ in
+the local variables. The second derivative along the first direction
+and the first derivative along the second give, by the chain rule,
+\begin{equation}\label{cauchy}
+ \left|\frac{d^2}{dz^2}V(X(Y+zU))\right|
+ \le C_{\kappa,t} B_V\,\lambda^2 n^2/(h_*+s)^2 .
+\end{equation}
+Gradient invariance justifies the subtraction throughout this line.
+The possibly large Cauchy circles never require solving
+\eqref{center} there. Summing by $v$ absorbs $n^2$ in the exponential
+tree bound and costs at most $C_{\kappa,t}\lambda^2(1+\log m)$.
+
+The real-axis first derivative of $S+V_k$ is real. Taylor's integral
+formula with \eqref{recenter} and \eqref{cauchy} therefore gives, for
+$0\le a\le1$,
+\[
+ \Re(S+V_k)(Y+iaU)\le (S+V_k)(Y)+C_{\kappa,t}\lambda^2(1+\log m),
+\]
+where $V_k$ is composed with $X$. Shift just the line parallel to $U$
+to $Y+iU$. The right side after exponentiation is bounded by a constant
+times $W(Y)$ for fixed volume. This in turn is bounded uniformly in real
+$Y$ by dropping the probability factors in \eqref{smooth} and using
+periodization. Thus the Gaussian makes both vertical sides vanish, and
+integration over the orthogonal complement is justified by Gaussian
+domination. The extra modulus from the source and Gaussian is
+$\exp[-GL^0+(L^0)^t HD L^0/2]$. We obtain the bound
+\[
+ C_{\alpha,L,t}\left[m^{-10}+
+ \exp\{-\alpha\lambda\log(M/h_*)/L+
+ C_{\kappa,t}\lambda^2(1+\log m)\}\right].
+\]
+For large $m$, $\log(M/h_*)\ge(\log m)/2$. Choose $\lambda$ of the
+sign of $\alpha$ with $0<C_{\kappa,t}|\lambda|\le|\alpha|/(4L)$
+and obeying the earlier smallness conditions. This gives a positive
+power exponent since $m$ grows linearly in $r$. Bounded $m$ only
+changes the prefactor.
+
+
+\section{Separated charges and discrete stresses}\label{separation}
+We need lower bounds in two different measures. In the solid we keep
+both integer charges. For the hexatic lower bound we let $B$ be real
+on every bond and keep only the integer $c$. In the latter case $Q$
+is real and part of the energy coordinates. We call this the relaxed
+measure. In both cases write $a_f$ for the label on face $f$,
+$w(a_f)$ for its squared size, $L_f a_f$ for its contribution to the
+neutrality constraint, and $V_f$ for the part of the action outside
+the squared norm below.
+\[
+\begin{array}{c|cc}
+ &\text{solid}&\text{relaxed}\\ \hline
+ a_f &(Q_f,c_f)& c_f\\
+ w(a_f)& |Q_f|^2+c_f^2 & c_f^2\\
+ L_f a_f &(Q_f-Ro_f c_f,c_f)&c_f\\
+ A_{\rm full}&\sqrt\beta PB&(\sqrt\beta PB,\sqrt{2K}Q)\\
+ V_f &K|Q_f|^2+D_dc_f^2 & D_dc_f^2
+\end{array}
+\]
+The constraint is $\sum L_fa_f=0$. For fixed labels minimize
+$\norm{A_{\rm full}}^2/2$ over $u$ in the solid and over $B$ in the
+relaxed measure. The linear part in the variable being minimized over
+is injective by Lemma~\ref{local} applied to a difference with zero
+labels. Orthogonal projection gives a linear map $U$ and
+\begin{equation}\label{minim}
+ A_{\rm full}=Ua+\zeta,\qquad
+ \PP(a)\ \propto\ \one_{\sum L_fa_f=0}
+      \exp\{-\norm{Ua}^2/2-\sum_f V_f(a_f)\}.
+\end{equation}
+The independent $\zeta$ is standard Gaussian on the image of the
+linear part. Extend $U$ arbitrarily off the neutral subspace.
+We only estimate its norm on neutral combinations.
+
+\subsection{Separation and counting}\label{packing}
+Suppose $V_f\ge d_0 w$. First truncate the label sets symmetrically
+at finite size, keeping zero. To compute the characteristic function
+of $\ip h a+\ip t{Ua}$ introduce a standard Gaussian $Z$ in the
+energy space and a Haar phase $\xi$ in the dual torus of the total
+charge lattice. Its unnormalized numerator is
+\begin{equation}\label{dual}
+ \int\prod_f\left(\sum_{a_f} e^{-V_f(a_f)}
+ e^{i\ip{a_f}{h_f+[U^*(Z+t)]_f+L_f^*\xi}}\right)
+ \,d\gamma(Z)\,d\xi .
+\end{equation}
+This follows by Gaussian integration and character orthogonality.
+The possibly large entries of $L_f$ do not enter the counting.
+For each face choose a nonzero pair $\{\pm a\}$ with probability
+proportional to $e^{-w(a)}$. Its factor becomes a convex mixture of
+$1+k_a\cos X_a$ with $k_a$ equal to twice $e^{-V_f(a)}$ divided by
+that probability. Thus $|k_a|\le e^{-(d_0-C)w(a)}$ uniformly in the
+cutoff. Empty choices give the factor one.
+
+A cluster $\rho$ is an array of labels, nonzero on its support $S$ of
+face centers. Use
+\[
+ n=|S|,\qquad W=\sum_f w(\rho_f)\ge n,\qquad
+ D=\max(1,\diam S),\qquad
+ \A=\sum_{j\ge0:\,2^j\le D}N_\rho(2^j),
+\]
+where $N_\rho(r)$ is the maximum number of points at pairwise distances
+strictly greater than $r$. A cluster is neutral if $\sum L_f\rho_f=0$.
+Fix $\alpha_0=3/2$ and $M_0=M_*r_0$, where $r_0\ge1$ and $M_*$
+is a large absolute constant.
+
+Use the convex identity \cite[Eq.~(4.12)]{KP}
+\begin{align*}
+ (1+a\cos X)(1+b\cos Y)
+ &=\tfrac13(1+3a\cos X)+\tfrac13(1+3b\cos Y)\\
+ &\quad+\tfrac16\sum_{\pm}(1+3ab\cos(X\pm Y)).
+\end{align*}
+Start with singletons. At stage $j=0,1,\ldots$ apply the identity
+repeatedly to any two unfrozen clusters within distance $2^j$, in each
+branch separately. Use a fixed choice rule independent of the phases.
+Each step removes one cluster or combines two with disjoint supports.
+At the end of the stage freeze all neutral clusters with
+$M_0D^{\alpha_0}\le2^j$. Once the scale exceeds both the system diameter
+and all freezing scales there is at most one unfrozen cluster, necessarily
+nonneutral. Its factor integrates to one in $\xi$ since the others
+are neutral. Thus only products of neutral cosines with disjoint
+supports remain. In each product,
+\begin{align}
+ \dist(S,S')&>M_0\min(D,D')^{\alpha_0},\label{sep}\\
+ \log|k_\rho|&\le C\A+C(1+\log M_0)n-(d_0-C)W .\label{loss}
+\end{align}
+
+For \eqref{sep} consider the earlier freezing time. To count losses
+in \eqref{loss}, follow the ancestors of the final $n$ points. There
+are $n-1$ mergers. Every other multiplication by three discards an
+outside cluster. At stage $j$ mark in each discarded cluster a point
+within $2^j$ of $S$. These marked points belong to distinct clusters
+present at the start of the stage and are separated by more than
+$2^{j-1}$ for $j>0$. At stage zero use the minimum face spacing.
+Cover $S$ by balls of radius $2^j$ about a maximum packing. The doubled
+balls contain at most $C N_\rho(2^j)$ marks by area. By the end of
+stage $\lceil\log_2(M_0D^{\alpha_0})\rceil$ all surviving ancestors
+must be together and frozen. Above $D$ the packing number is one, and
+the extra $O(1+\log M_0+\log D)$ losses are covered by \eqref{loss}
+since $\A\ge\lfloor\log_2 D\rfloor+1$.
+
+A nonempty proper subset $E'$ of $S$ at distance greater than
+$2M_0\max(1,\diam E')^{\alpha_0}$ from the rest cannot be neutral.
+Consider the first merger across this cut. At the end of the preceding
+stage the ancestors in $E'$ were already together and would have frozen
+if neutral. A later common sign change does not affect neutrality.
+
+We select tests centered at points $z\in S$ with dyadic radii
+$r_0\le r\le D/10^4$. In this section $r$ denotes a test scale.
+Require
+\begin{equation}\label{isol}
+ S\cap\overline B(z,R_r)=S\cap\overline B(z,r)=E',
+ \qquad R_r=10^8 M_0 r^{\alpha_0}.
+\end{equation}
+The inner set is proper and nonneutral by the preceding cut criterion.
+At one radius keep centers more than $4R_r$ apart. In each cluster keep
+radii differing by factors at least 64. The number $m_\rho$ of tests
+can be chosen to satisfy
+\begin{equation}\label{tests}
+ \A\le C\big[(1+\log M_0)n+m_\rho\big].
+\end{equation}
+Here is the count. Start at $r=1$ with dyadic scales up to $D/10^4$.
+At each scale take a maximum $4R_r$ packing. For each center failing
+\eqref{isol} add a point at distance in $(r,R_r]$. The enlarged
+collection is an $r$ packing, so at least $2N_\rho(4R_r)-N_\rho(r)$
+centers qualify. Put $f(t)=N_\rho(2^t)$, $T=\log_2 D$ and
+$a=\log_2(4\cdot10^8 M_0)$. Monotonicity gives
+$\int_0^T f\ge\A-n$. Left rectangles of width $\alpha_0$ and heights
+$f(a+\alpha_0 j)$ cover $[a,T]$ from above when $T>a$.
+All required $j$ satisfy $j\le T-\log_2 10^4$ since $a>\alpha_0\log_2 10^4$.
+The omitted initial integral is at most $an$, also covering $T\le a$.
+Summing the lower bounds gives at least
+$(2/\alpha_0-1)\A-C(1+\log M_0)n$ tests. Dropping $r<r_0$ loses
+at most $(1+\log_2 r_0)n$. Retain the most numerous residue class of
+$j$ modulo six. This proves \eqref{tests}.
+
+\subsection{One stress identity for both charges}
+For a smooth compactly supported scalar $\chi$ interpolate its vertex
+values affinely on every triangle, denoting the interpolant by $I\chi$.
+Define
+\[
+ \phi_f=J\nabla I\chi|_f,\qquad \psi_f=-\sqrt3\chi(o_f),\qquad
+ (\C^*\phi)_e=a_e\tau_e .
+\]
+The last relation defines a scalar stress, since the two gradients
+have the same component along the edge. We have
+\begin{equation}\label{airy}
+ \ip{\phi}{Q}+\ip{\psi}{c}=-\ip{\tau}{PB}.
+\end{equation}
+Indeed $Ro_f\cdot\phi_f+\psi_f$ is $-\sqrt3$ times the affine
+extension from $f$ evaluated at the origin. It also equals
+$Rj\cdot\phi_f-\sqrt3\chi(j)$ for either adjacent face at a common
+head $j$. Taking the difference across the edge cancels the last term.
+Substitution of \eqref{fields} proves \eqref{airy} on the full lattice,
+including the edge of the active region. In a region where
+$\chi(x)=v\cdot x+a$, the pairing on a group of faces equals
+\begin{equation}\label{affine}
+ Jv\cdot\sum b_f-\sqrt3 a\sum c_f .
+\end{equation}
+
+Use a fixed smooth radial cutoff about $z$ equal to one up to $6r$
+and zero from $10r$ on, rescaled from unit scale. For a solid test
+with $\sum_{E'}c=0$ multiply the cutoff by $v\cdot(x-z)$, where
+$|v|=1$ and $Jv$ points along the nonzero lattice vector $\sum_{E'}b$.
+For all other tests multiply it by $-1/\sqrt3$. In the solid the
+absolute reading on $E'$ is at least one by \eqref{affine}.
+In the relaxed problem we read only $\ip\psi c$. It is essential there
+that $\psi$ be constant around the smaller neutral clusters.
+
+\subsection{Patching the potentials}\label{patch}
+Use $r_0=1$ for the solid. In the relaxed problem choose a target
+$K_*\ge1$ with $K\ge K_*$ and set $r_0=\max(1,\sqrt{K_*/\beta})$.
+We prove bounds with constants independent of $r_0$. In every other
+cluster choose one point $z'$ of its support. For a test $(z,r)$ of
+diameter parameter $D$ treat those with $D'<D$ and $|z'-z|\le16r$.
+By \eqref{sep}, $M_0(D')^{\alpha_0}<16r$.
+
+Fix an integer $L_0\ge16$ and group the chosen clusters by
+$L_0^{i-1}<D'\le L_0^i$, $i\ge0$. Use radii and spacings
+\[
+ s_i=100r_0 L_0^i,\qquad \ell_i=M_0 L_0^{\alpha_0(i-1)} .
+\]
+Centers in group $i$ are separated by at least $\ell_i$.
+Choose $L_0$ first, then $M_*$ large enough that $\ell_i\ge100s_i$
+and $s_i\le r/1000$ for every group present. For the latter inequality
+use $s_i\le100r_0L_0D'$ and $M_*r_0D'\le M_0(D')^{\alpha_0}<16r$.
+
+Proceed in decreasing $i$. At each selected center replace the current
+function $f$ by
+\begin{equation}\label{patchop}
+ f(x)+\eta((x-z')/s_i)\big(T_{z'}f(x)-f(x)\big).
+\end{equation}
+Here $\eta$ is smooth, one in radius two and zero outside radius three.
+Use the affine Taylor polynomial for $T_{z'}f$ in the solid and just
+$f(z')$ in the relaxed problem. Balls of modification in the same group
+are disjoint. A region carrying one affine function, or one constant in
+the relaxed case, retains it after shrinking by $6s_i$. Any modification
+ball touching the shrunken region lies entirely in the old region.
+Since $\sum_{j<i}6s_j\le6s_i/(L_0-1)$, the final function agrees with
+the initial one up to radius $5r$ and beyond $11r$. It is affine or
+constant, as required, on every $B(z',s_i)$.
+
+We next control accumulated derivatives. Use
+\[
+ F(f)=
+ \begin{cases}
+ |\nabla^2 f|^2 &\text{in the solid},\\
+ |\nabla f|^2+r_0^2|\nabla^2 f|^2 &\text{in the relaxed problem}.
+ \end{cases}
+\]
+Initially $F\le Cr^{-2}\one_{B(z,10r)}$, using $r\ge r_0$.
+On each modification ball $B=B(z',3s_i)$ the new $F$ is bounded by
+$K_1\sup_B F$ for an absolute $K_1$. Indeed the first two derivatives
+of the bump cost $C/s_i$ and $C/s_i^2$. In the affine case the Taylor
+errors in value and gradient are bounded by $Cs_i^2\sup_B|\nabla^2 f|$
+and $Cs_i\sup_B|\nabla^2 f|$. In the constant case use
+$|f-f(z')|\le3s_i\sup_B|\nabla f|$. The new second derivative then
+has the extra term $C\sup_B|\nabla f|/s_i$, controlled since $r_0\le s_i$.
+
+To avoid multiplying a worst-case constant at every scale, update a
+nonnegative majorant $F_+$ by
+$F_+\mapsto F_++K_1\sum_B\one_B\sup_B F_+$.
+Expanding with subadditivity of suprema gives chains starting at the
+initial ball. Consecutive balls meet and the group indices decrease
+strictly. A chain of length $k$ contributes at most
+$Cr^{-2}K_1^k$ times the indicator of its last ball. Take the supremum
+on a radius-three neighborhood of each face center and bond midpoint,
+then sum. Enlarging just the last ball by three costs at most $Ct^2$
+points, where $t$ is its scale $s_i$ or initially $r$.
+
+For a current ball of scale $t$, at most $C(1+t^2/\ell_j^2)$ possible
+successors have index $j$ by packing. The sum of their squared scales,
+over all allowed $j$, divided by $t^2$ is bounded by
+\begin{equation}\label{chain}
+ C\sum_{j\ {\rm allowed}}(s_j/t)^2+
+ \frac{C L_0^{2\alpha_0}}{M_*^2(1-L_0^{-2(\alpha_0-1)})}.
+\end{equation}
+The second term sums $(s_j/\ell_j)^2$. After the first step the sum
+in the first term is at most $1/(L_0^2-1)$. At the first step it is
+at most $10^{-6}/(1-L_0^{-2})$. Choose $L_0$ and then $M_*$ so that
+after multiplication by $K_1$ each term after the initial step is at
+most $1/4$, retaining the earlier geometric inequalities. The first
+step has bounded cost and subsequent steps give a convergent geometric
+series. This bounds the sum of local suprema by an absolute constant.
+
+An interpolated gradient is bounded by a constant times the nearby
+gradient supremum. For $\tau$ subtract the affine Taylor polynomial at
+the common edge midpoint before estimating the two interpolated
+gradients by the vertex remainders. Thus the final potential satisfies
+\begin{equation}\label{stressnorm}
+ \norm{\tau}^2\le C\quad\text{in the solid},\qquad
+ \norm{\phi}^2+r_0^2\norm{\tau}^2\le C\quad\text{in the relaxed problem}.
+\end{equation}
+
+\subsection{A simultaneous Gram bound and a positive measure}\label{gramsec}
+In energy coordinates the relevant support is that of $\tau$ in the
+solid and of $(\tau,\phi)$ in the relaxed problem. The constant or
+affine regions and the unit mesh place these supports at distances in
+$[2r,14r]$ from the center. Any other cluster with a point within
+$12r+2$ has $D'<D$ and $M_0(D')^{\alpha_0}<12r+2$ by \eqref{sep}
+and $r\le D/10^4$. Its chosen point is within $16r$ and all its
+triangles are in its patch. Its contribution vanishes by neutrality
+and \eqref{affine}, or by constancy of $\psi$. More distant clusters
+give zero as well. On the original cluster only $E'$ contributes by
+\eqref{isol}.
+
+The energy supports are pairwise disjoint. Within one cluster, equal
+scales are separated by construction. A smaller center lies inside
+radius $r$ or beyond $R_r$ of the larger center, and its outer radius
+is at most $14r/64$. For different clusters order them by $D'\le D$.
+Intersection would imply
+\[
+ M_0(D')^{\alpha_0}<14(r+r'),\qquad r'\le D'/10^4 .
+\]
+Thus $D'<r/100$, and in particular $D'<D$. The marked point of the
+smaller cluster is within $14(r+r')+D'<16r$. The entire smaller
+support, including the triangles used to compute its stresses, lies
+within $D'+14r'+3<s_i$ of that point. The larger test vanishes there
+in energy coordinates. This is a contradiction.
+
+For any real coefficients $t_\rho$ evaluate \eqref{airy} at the
+minimizer for $a=\sum t_\rho\rho$. In the solid pair $Ua$ with
+$-\tau/\sqrt\beta$. In the relaxed problem pair it with
+$(-\tau/\sqrt\beta,-\phi/\sqrt{2K})$ to read $\ip{\psi}{c}$.
+Each reading for cluster $\rho$ has modulus at least $|t_\rho|$.
+By \eqref{stressnorm} the squared test norm is at most $C/B_*$ with
+$B_*=\beta$ in the solid and $B_*=K_*$ in the relaxed measure, since
+$\beta r_0^2\ge K_*$. Restriction to active coordinates can only
+decrease these norms. Cauchy's inequality on the disjoint supports gives
+\begin{equation}\label{gram}
+ \left\|U\sum_\rho t_\rho\rho\right\|^2
+       \ge c_0 B_* \sum_\rho m_\rho t_\rho^2 .
+\end{equation}
+This holds with the same absolute $c_0>0$ for every product and every
+target $K_*$. It controls arbitrary cancellations between minimizers.
+
+In \eqref{dual} split $Z+t=Z_1+Z_2$ with independent covariances
+$I/2$, means $t,0$. For a fixed resulting product the centered vector
+$(Z_2\cdot U\rho)_\rho$ has covariance equal to half the Gram matrix.
+By \eqref{gram} subtracting the diagonal with entries $c_0 B_*m_\rho/2$
+leaves a positive semidefinite matrix. Take its square root to realize
+a residual Gaussian, independent of a Gaussian with the subtracted
+diagonal covariance. Integrating the latter replaces $k_\rho$ by
+$z_\rho=k_\rho e^{-c_0 B_*m_\rho/4}$.
+
+Given any sufficiently large $P_0$, we have
+\begin{equation}\label{cost}
+ \begin{gathered}
+ B_*\ge C(1+P_0),\qquad d_0\ge C(1+P_0)(1+\log M_0)\\
+ \Longrightarrow\qquad
+ |z_\rho|\le e^{-P_0(W+\A)}\le1/4 .
+ \end{gathered}
+\end{equation}
+In fact \eqref{loss} and \eqref{tests} bound
+$\log|z_\rho|+P_0(W+\A)$ by
+\[
+ [C(1+P_0)(1+\log M_0)-d_0]W+
+ [C(1+P_0)-c_0B_*/4]m_\rho .
+\]
+This also shows how to take $P_0$ proportional to
+$\min(\beta,K,D_d)$ in the solid.
+
+At zero sources normalize the mixture weights, centered Gaussian laws
+and products of $1+z_\rho\cos X_\rho$ to a positive probability.
+Here $X_\rho$ is the sum of $Z_1\cdot U\rho$ and the residual coordinate.
+The ratio for sources $h,t$ is the expectation under this law of
+\[
+ e^{2Z_1\cdot t-\norm t^2}
+ \prod_\rho\frac{1+z_\rho\cos(X_\rho+\ip h\rho)}
+                  {1+z_\rho\cos X_\rho}.
+\]
+The density ratio in front shifts the mean of $Z_1$. Simultaneous sign
+reversal preserves the zero-source law. In the logarithm reduce each
+increment modulo $2\pi$, expand at zero increment, and use
+$|(\log(1+z\cos x))''|\le4|z|$ for $|z|\le1/4$. Linear terms have
+zero mean. Jensen's inequality now gives a lower bound
+\begin{equation}\label{jensen}
+ \exp\left[-\norm t^2-2\sup_{\rm products}
+ \sum_\rho |z_\rho|\dist(\ip h\rho,2\pi\Z)^2\right].
+\end{equation}
+
+\subsection{Differences modulo the reciprocal lattice}\label{differences}
+In the relaxed measure take $h=k$ and put
+$\DD(k)=\sum_e\dist((\C^* k)_e,2\pi\Z)^2$.
+In the solid let $h=(H,k)$ be vector and scalar face potentials, with
+$H$ here unrelated to the bond components in \eqref{angles}. Put
+\begin{align}
+ D_e^1&=(\C^*H)_e,\qquad
+ D_e^2=(\C^*(k+Ro\cdot H))_e-Rj\cdot D_e^1,\nonumber\\
+ \DD(H,k)&=\sum_e[\dist(D_e^1,\T^*)^2+\dist(D_e^2,2\pi\Z)^2].
+ \label{mod}
+\end{align}
+Use full-plane differences. The potentials need not be summable.
+In each cluster choose a root and reach each face by a simple dual
+path of length at most $CD$ inside a ball of radius $CD$ about the
+root. Two steps give a basis translation of like-oriented faces and
+one extra step changes orientation.
+
+In the solid the paired potentials in $b,c$ coordinates are $H,k+Ro\cdot H$.
+Subtract their root values by neutrality. A path step across edge $e$
+for the label at $f$ then pairs, up to sign, as
+\[
+ D_e^1\cdot[Q_f+R(j-o_f)c_f]+D_e^2c_f .
+\]
+The bracket lies in $\T$ and $|j-o_f|\le CD$. We can subtract the
+nearest reciprocal vector and nearest multiple of $2\pi$ independently.
+In the relaxed case keep just the scalar term. Cauchy's inequality
+along a path costs $CD$ after squaring. Since
+$\sum_f(|Q_f|+|c_f|)\le CW$ in the solid, and $\sum_f|c_f|\le W$
+in the relaxed case, the squared phase distance is at most $CW^2D^3$
+times the local difference sum in the root ball. For $2^j\le D<2^{j+1}$
+at most $C2^{2j}$ such balls in one product cover an edge because the
+roots are distinct. Now $\A\ge j+1$. Absorb $W^2$ using \eqref{cost}
+and sum $C\sum_{j\ge0}2^{5j}e^{-P_0(j+1)}\le Ce^{-cP_0}$.
+The independent $\zeta$ in \eqref{minim} costs at most $\norm t^2/2$
+in the negative logarithm. We have proved, under \eqref{cost},
+\begin{equation}\label{cf}
+ \E e^{i\ip h a+i\ip t{A_{\rm full}}}
+ \ge\exp\{-\tfrac32\norm t^2-Ce^{-cP_0}\DD(h)\}.
+\end{equation}
+All mixture operations were finite before Gaussian integration.
+The product of the local Gaussian sums in \eqref{minim} dominates
+removal of the label cutoff, so the bound holds without truncation.
+
+
+\section{The hexatic and solid lower bounds}\label{lower}
+\subsection{The hexatic interval}
+Fix $P_0$ large enough for \eqref{cf}, then choose $K_*$ to satisfy
+the first condition in \eqref{cost} for the relaxed measure. With
+$r_0=\max(1,\sqrt{K_*/\beta})$ the second condition holds if
+\begin{equation}\label{hexcondition}
+ K\ge K_*,\qquad D_d\ge C_*[1+\log(2+\sqrt{K_*/\beta})]
+\end{equation}
+for an absolute $C_*$. Use the path of Section~\ref{path}. Even after
+relaxing $B$ the following identity holds because $s$ is still integer,
+\begin{equation}\label{angpath}
+ p(\Omega_x-\Omega_y)\equiv p\ip l g
+ =p\ip{l_0}g-2\pi\ip\psi c\pmod{2\pi}.
+\end{equation}
+Here $\C g=-\sqrt3 c$. The local representation of Lemma~\ref{local}
+writes $p\ip{l_0}g=\ip t{A_{\rm full}}+\ip{k_0}c$ with
+\[
+ \norm t^2\le C(\beta^{-1}+K^{-1})\norm{l_0}^2,\qquad
+ \norm{k_0}^2\le C\norm{l_0}^2 .
+\]
+Take the transpose of the full-plane local expression first and
+restrict the energy coordinates afterwards. Since $\C^*\psi=l-l_0$,
+subtract $-2\pi l$ in the modular difference to get
+$\DD(k_0-2\pi\psi)\le C\norm{l_0}^2$. Equations \eqref{cf} and
+\eqref{pathbound}, followed by restoring the lattice constraints, give
+\begin{equation}\label{hexlower}
+ G_\theta\ge(2+r)^{-C(1+\beta^{-1}+K^{-1})}.
+\end{equation}
+For the upper bounds send $E_d$ to infinity and apply Section~\ref{blocksec}
+with $\alpha=p$. Thus \eqref{hexcondition} and $\beta\le b(K)$ suffice
+for the two hexatic estimates. At any positive parameters, applying
+\eqref{poisson} directly to the linear representative $p\ip l g$ on
+the original group also gives
+\begin{equation}\label{hotlower}
+ G_\theta\ge\exp[-C(\beta^{-1}+K^{-1}+D_d^{-1})r]
+\end{equation}
+by \eqref{gest} and a simple path of length at most $2r$.
+
+\subsection{Face potentials for the solid}
+Write the phase as $\ip F B+\ip L s$ with finite support. For the
+one-site and two-site angle take the coefficients of $p\Omega_x$
+and $p(\Omega_x-\Omega_y)$ from \eqref{angles}. Both $\norm F$ and
+$\norm L$ are bounded by absolute constants. For position take $F=lv$,
+$L=0$. These phases are invariant modulo $2\pi$ under every finite
+integer change of lift on the plane.
+
+We first represent $F=P^*T-\C^*H$. For any square-summable $F$ this
+is possible with
+\begin{equation}\label{korn}
+ \norm T^2+\norm{\C^*H}^2\le C\norm F^2 .
+\end{equation}
+For a closed field the Fourier components have the form
+$(e^{ik\cdot b_j}-1)u$. The three difference moduli are side lengths
+of the triangle with vertices $1,e^{ik\cdot b_1},e^{ik\cdot b_2}$.
+At least two are at least half the largest, and any two bond directions
+span the plane. Hence $\norm B\le C\norm{PB}$ on closed fields.
+Decompose an arbitrary $B$ into its closed part and
+$B_c\in\overline{\ran\C^*}$. Then
+$\norm B\le C(\norm{PB}+\norm{B_c})$. The bounded functional
+$(PB,B_c)\mapsto\ip F B$ extends by orthogonal projection onto the
+closure of its domain. Its representing vector in the second coordinate
+belongs to $\overline{\ran\C^*}$ and is $-\C^*H$ by dual loop
+integration. This proves \eqref{korn}.
+
+Use this directly for orientation. For position first decompose
+$l_0v=P^*T-\C^*H_0$, then set $H=H_0-\psi v$. Thus
+$\C^*H=P^*T-lv$, and in the modular distance we can drop $lv$.
+Consequently
+\begin{equation}\label{solidcost}
+ \norm T^2+\sum_e\dist((\C^*H)_e,\T^*)^2\le
+ \begin{cases}
+ C&\text{orientation},\\
+ C|v|^2\log(2+r)&\text{position}.
+ \end{cases}
+\end{equation}
+
+We need $D^2\equiv L\bmod 2\pi$ in \eqref{mod}. For a finitely
+supported integer $n$,
+\[
+ \sum_e Rj\cdot(\C^*H)_e(dn)_e
+ =-\sum_e Ra_e\cdot(\C^*H)_e n_i
+ =\sum_e Ra_e\cdot F_e n_i .
+\]
+The first equality uses $\C d(Rx n_x)=0$, the second $Ra_e\perp a_e$.
+Gauge invariance now says that $L_e+Rj\cdot(\C^*H)_e$ has divergence
+in $2\pi\Z$ at each vertex. Every finite dual circuit is an integral
+sum of vertex stars. Integrating modulo $2\pi$ gives a face potential
+$\tilde k$ with this difference. Take a real lift and put
+$k=\tilde k-Ro\cdot H$. Expanding \eqref{localQ} yields
+\[
+ \ip T{PB}+\ip H Q+\ip k c=\ip F B+\ip{D^2}s
+ \equiv\ip F B+\ip L s\pmod{2\pi}.
+\]
+For position the second modular cost vanishes. For orientation each
+incoming bond at a measured site contributes a coefficient
+$\pm2\pi/6$ to $L$. The second cost is at most $\norm L^2\le C$.
+Thus the right sides of \eqref{solidcost} also bound
+$\norm T^2+\DD(H,k)$ up to absolute factors.
+
+Let $\lambda_0=\min(1,w_0,E_d)$. If $\beta\lambda_0\ge B_s$ for a
+large enough absolute $B_s$, use $P_0=c\beta\lambda_0$ in \eqref{cost}
+with $r_0=1$ and $t=T/\sqrt\beta$ in \eqref{cf}. We obtain
+\begin{align}
+ \min(\E\cos p\Omega_x,G_\theta)
+ &\ge e^{-C(\beta^{-1}+e^{-c\beta\lambda_0})}\ge1/2,\label{onepoint}\\
+ G_v&\ge(2+r)^{-C|v|^2(\beta^{-1}+e^{-c\beta\lambda_0})} .
+ \label{powpos}
+\end{align}
+
+For the reverse positional estimate condition on the charges. The
+remaining Gaussian displacement has a shifted mean. Its character has
+modulus
+\[
+ \exp\left\{-\frac1{2\beta}
+  \sup_{u\ne0}\frac{|v\cdot(u_x-u_y)|^2}{\norm{Pdu}^2}\right\}.
+\]
+For $\delta r\ge4$ try
+$u_z=(v/|v|)[\log(\delta r/(2\max(1,|z-x|)))]_+$.
+The numerator is $|v|^2\log^2(\delta r/2)$ and the denominator at most
+$C\log(\delta r/2)$ by summing squared gradients on unit annuli.
+Enlarging the prefactor for bounded $r$ gives
+$G_v\le C_{\beta,\delta,v}(2+r)^{-c|v|^2/\beta}$.
+All lower bounds above hold without bulk clearance.
+
+\section{The liquid}\label{liquid}
+\subsection{A comparison with independent bond squares}
+First we prove exponential decay when
+$a=\beta(1+96w_0+12E_d)$ is sufficiently small. Introduce extra real
+site variables $t$ with zero exterior and put
+\[
+ X_e=B_e-Ra_e t_i,\qquad Y_e=s_e-(dt)_e .
+\]
+On the tree section of $s$ multiply the weight by
+$\exp[-\eps(\norm X^2+\norm Y^2)/2]$ and integrate in $t$.
+The linear map $t\mapsto((Ra_e t_i)_e,dt)$ is injective. Completing
+the square produces a constant times the exponential of $-\eps/2$
+times the squared distance of $(B,s)$ from its range. Hence normalized
+expectations of the original characters converge to the desired ones
+as $\eps\downarrow0$.
+
+Real gauge invariance and the local formula for $Q$ give
+\begin{equation}\label{hotcomp}
+ \beta\HH(B,s)=\beta\HH(X,Y)\le\tfrac a2(\norm X^2+\norm Y^2).
+\end{equation}
+Indeed $\norm\C^2\le6$ and the map from $Y$ to the second term of
+\eqref{localQ} has squared norm at most 18 by incidence and
+$|R(j-o_f)|\le\sqrt3$. Bound the square of a sum by twice the sum
+of squares. Raise the regularized action by \eqref{cov} to the right
+side of \eqref{hotcomp} with $a+\eps$ and take $\eps\downarrow0$.
+The limiting form is positive definite on the extended section since
+$Y=0$ implies $s=dt$, hence $s=t=0$ there, and $X=0$ then forces $B=0$.
+
+Change section by letting $t$ range over $[0,1)$ at each interior
+site and summing all integer $s$. The simultaneous transformations
+\eqref{gauge}, $t\mapsto t+n$ preserve $X,Y$ and the characters.
+Each orbit has one such representative. Use $z$ and compatible $B$.
+For position insert $e^{iv\cdot(z_x-z_y)}$ and set $F=L=0$ below.
+For orientation the phase in these variables is
+$\ip F X+\ip L Y+2\pi(t_x-t_y)$, using the rows of Section~\ref{lower}.
+Periodize on each edge. Up to the common normalization the terms
+indexed by $(j_e,m_e)\in\T^*\times\Z$ are
+\begin{equation}\label{hotflow}
+ e^{-(|j_e-F_e|^2+|2\pi m_e-L_e|^2)/(2a)}
+ e^{i[j_e\cdot(dz_e-Ra_e t_i)-2\pi m_e(dt)_e]} .
+\end{equation}
+Each site frequency is a character since $Ra_e\in\T$. Integration
+sets the total frequencies, including the sources, to zero at every
+interior site. The denominator is the positive sum with zero sources.
+
+For orientation mark the two full stars, even their zero-flow edges.
+For position mark just the sites. Take connected components of nonzero
+flows and marks. A component containing a single source and no exterior
+vertex is impossible. For position sum the $z$ frequencies. For
+orientation $d^*j=0$ on the component, whence
+$\sum j_e\cdot Ra_e=\ip j{d(Rx)}=0$. The sum of $t$ frequencies
+cannot cancel the single source. Thus the union of source components
+has size $n\ge\min(r,d_x+d_y)$.
+
+Fix this union and its flows. Removing it leaves a sum bounded by the
+denominator since extension by zero is admissible there. At most twelve
+marked edges cost a bounded factor each after summing over all flows
+for $a\le1$, by uniform Gaussian periodization. Each remaining edge in
+the union costs at most $Ce^{-c/a}$ after summing nonzero flows.
+There are at most $3(n+1)36^n$ supports, by traversals from the two
+sources with a choice of split of the length. The geometric tail proves
+both exponential bounds for $a$ small. Equation~\eqref{hotlower} gives
+the reverse exponential bound for the angle.
+
+\subsection{A temperature condition independent of the slip cost}\label{inverse}
+In fact both correlations decay exponentially if
+\begin{equation}\label{hot}
+ \beta(1+E_d)<\epsilon_0
+\end{equation}
+for an absolute $\epsilon_0>0$, uniformly in $w_0$. This distinguishes
+holding $K$ fixed in the two models. We give the argument since it also
+explains the role of the face convention.
+
+Increase $w_0$ to infinity by \eqref{cov}, leaving $Q=0$.
+Dominate by the weight at the original positive $w_0$.
+Let $\Gamma=R\T\subset\T$. On this subgroup $-\C B$ is $\Gamma$-valued,
+so integration on the plane modulo $\Gamma$ gives
+$B\in d\R^{2\Lambda}+\Gamma^E$. Conversely every such $B$ satisfying
+$Q=0$ with integer $s$ is admissible. Its site potential $z'$ modulo
+$\Gamma$ is unique with zero exterior. The same position character
+uses $z'$ since $\T^*\subset\Gamma^*$.
+
+On the enlarged group $B\in d\R^{2\Lambda}+\Gamma^E$, $s$ arbitrary
+integer, $Q$ has a local integer right inverse $T_Q$ into
+$\Gamma^E\times\Z^E$. To prescribe $Rb_l$ on one face $f$, $l=1,2$,
+choose an interior vertex $x$ of that face. The base vertices of the
+six incident faces relative to $x$ form the multiset
+\[
+ 0,\ 0,\ -b_1,\ -b_1,\ b_2-b_1,\ -b_2 .
+\]
+Give $c=1$ to a face based at $x$ and $c=-1$ to one based at $x-b_l$.
+Then $\sum Ro\,c=Rb_l$. Route $c$ and $b=Rb_l\one_f-Ro\,c$
+on a dual tree of the six spokes, solving $\C s=c$ and
+$-\C(B+(Rj\,s_e)_e)=b$. This gives $B_e\in\Gamma$.
+In coordinates centered at $x$ one replaces $j,o$ by $j-x,o-x$ and
+$b$ by $b+Rx\,c$, giving exactly the same $B,s$ by linearity of
+routing on the common tree. Thus coefficients are bounded independently
+of $x$. Add these lifts in the basis $Rb_1,Rb_2$ over all faces. Each
+output sees boundedly many inputs, giving $QT_Q=I$ and a bounded
+finite-range real extension.
+
+Put $\Pi_Q=I-T_Q Q$. It fixes pure gauges. On the quotient the map
+$(B,s)\mapsto(\Pi_Q(B,s),Q(B,s))$ gives a product of the kernel
+quotient and $\Gamma^\F$ with inverse given by adding the lift.
+Haar measure factors up to constants, and restriction to $Q=0$
+uses the original kernel measure since $Q$ is discrete. Write
+$(B',s')=\Pi_Q(B,s)$ and use the action
+\[
+ \tfrac\beta2\norm{PB'}^2+\beta E_d\norm{\C s'}^2+\beta\norm{Q(B,s)}^2 .
+\]
+Testing the projected fields cancels the independent last sum and
+recovers the kernel expectation. This form is positive definite on
+the tree section by Lemma~\ref{local}. Position can use $B$ directly
+since $B'-B$ is $\Gamma$-valued. The angle of the projected fields
+is still a bounded-range linear test with the same transformation
+under real changes of lift.
+
+The new action is real-gauge invariant and bounded by
+$C\beta(1+E_d)(\norm X^2+\norm Y^2)$ by the operator bounds just proved.
+Repeat the comparison with $\Gamma$ in place of $\T$ and
+$a=2C\beta(1+E_d)$. All site phases in \eqref{hotflow} remain integral
+since $Ra_e\in\Gamma$. Enlarge each marked star by a fixed connected
+neighborhood containing the projected test. The number of marked bonds
+is still bounded, and the same frequency sums and geometric estimate
+prove \eqref{hot}.
+
+
+\section{Gibbs states and the two boundaries}\label{boundaries}
+\subsection{Taking the volume limit}
+We describe the state space to make the meaning of continuous rotation
+precise. Keep $z_x$ and $\Omega_x\bmod\sqrt3$ at each site. On each
+edge keep $PB_e,g_e$ and the two numbers $H_{e,x}-\Omega_x$.
+These are coordinates on the gauge quotient. Locally choose lifts of
+the angles, recover $H$ and set
+\[
+ s_e=((d\Omega)_e-g_e)/\sqrt3,\qquad
+ B_e=a_e(PB)_e+Ja_e H_{e,i}.
+\]
+Changing lifts gives exactly \eqref{gauge}. The star average, the two
+endpoint relations, integrality of $s$ and $B\bmod\T=dz$ are local closed
+conditions in these charts. They define a closed subset of the countable
+product of circles, tori and real spaces.
+
+By the moment estimate in \eqref{poisson}, every scalar component of
+$PB,Q,c$ has second moment bounded by $\beta^{-1},(2K)^{-1},(2D_d)^{-1}$,
+respectively. This follows by duality with the corresponding square in
+the action and inversion symmetry. Lemma~\ref{local} gives uniform second
+moments for the remaining noncompact coordinates by its local proof.
+Average translates with origin in the central half of growing equal-side
+boxes. Giving coordinate $j$ tail probability at most $\epsilon 2^{-j}$
+gives compact sets of probability at least $1-\epsilon$. A diagonal
+weak limit exists and is translation invariant by the vanishing boundary
+fraction of the averaging set. At each fixed separation the bulk bounds
+eventually apply to every translate in this average. The characters are
+bounded continuous local functions, so one limit retains the bounds at
+every separation. Equation~\eqref{onepoint} shows broken rotation
+symmetry since a real rotation multiplies the one-point character by
+$e^{ipt}$.
+
+For completeness the Gibbs kernel in a finite parallelogram fixes
+the exterior $z$ and inactive $B,s$ up to exterior gauge. It resamples
+interior $z$ and all active $B,s$ with the local weight, counting
+interior orbits once. The stars of exterior sites touching an active
+bond are recomputed. To implement the kernel fix exterior lifts and
+set $s=0$ on a primal tree to the identified exterior by an interior
+integer potential. Sum all remaining integer $s$ and all slip lifts
+of $dz$. The potential fixing the tree is unique. Changing exterior
+lifts relabels these sums. The exterior graph is connected and a change
+preserving exterior $s$ must be constant there. Preserving exterior
+$B$ then makes this constant zero. Thus fixing an exterior representative
+and then quotienting the interior counts every orbit once, also for
+nested boxes. Equivalently one may extend a tree of the exterior in
+the larger box by an interior tree in the smaller one. The product
+integrals therefore give the conditional identities in finite volume.
+
+For a bounded continuous local test the kernel output is continuous.
+Choose lifts in a finite neighborhood of the box and integrate interior
+$z$ over bounded cells. In the integer sums the homogeneous quadratic
+form in slips and off-tree $s$ is positive definite by Lemma~\ref{local}
+and the absence of nonzero pure gauges on the tree. On compact sets of
+exterior data the linear terms are bounded, giving summable uniform
+Gaussian tails. The denominator is positive. The resulting continuous
+function is independent of the lifts. Thus the conditional identities
+pass to the weak limit, first against continuous exterior cylinder
+functions invariant under the exterior gauge, then by a monotone class
+argument. Such functions generate the exterior information, since
+lifts there can be fixed on finite connected patches by a tree and the
+transverse component of one inactive bond modulo $\sqrt3$. This proves
+the Gibbs property on the quotient.
+
+\subsection{Fixing the two energies}
+Take $K_*$ as in Section~\ref{lower} and a common $b_0>0$ in
+Section~\ref{blocksec} for $0<K\le2K_*$. Choose once and for all
+\begin{equation}\label{params}
+ w_0>2K_*/b_0,\qquad u_*={K_*}/{w_0},\qquad
+ E_d>\frac{C_*}{u_*}\big[1+\log(2+\sqrt{K_*/u_*})\big].
+\end{equation}
+For $u_*<\beta<2u_*$ the upper comparison and \eqref{hexcondition}
+both apply. Take
+\[
+ v_h=\min\{u_*/2,\epsilon_0/(1+E_d)\},\qquad
+ v_s=\max\{3u_*,B_s/\min(1,w_0,E_d)\}.
+\]
+Sections~\ref{lower} and \ref{liquid} give the two other rows of
+Theorem~\ref{three}. By \eqref{cov}, $m_F$ is nonincreasing in $\beta$
+and $o$ is nondecreasing. A positive $m_F$ is equivalent to a uniform
+exponential upper bound since bounded distances can be absorbed into
+the prefactor. A positive $o$ is equivalent to uniform order at large
+distances. The intermediate row forces both $m_\theta=0$ and $o=0$.
+This proves the claimed strict separation of the thresholds. Likewise
+$\sup\{\beta:m_v>0\}$ belongs to $[2u_*,v_s]$. The infimum of inverse
+temperatures with a uniform positional power lower bound lies in the
+same interval and is at least that supremum.
+
+When disclinations are forbidden, the fixed-$K$ assertion follows from
+Sections~\ref{path} and \ref{blocksec}. At fixed $w_0$ take
+$\beta\le\min(1/w_0,b_0')$ with $b_0'$ the common threshold for
+$K\le1$. The solid bounds for $p$ follow by increasing $E_d$ to
+infinity in Section~\ref{lower}. More generally the mean-square
+rotation bound in \cite[Theorem 1]{Sun} gives $1-C\alpha^2/\beta$
+as a lower bound at every fixed $\alpha$ for sufficiently large
+$\beta$ at fixed $w_0$. Its hypotheses hold with core $w_0|q|^2$
+and our fixed exterior. In particular the same conclusion applies
+to frequency six. This finishes the proof of Theorem~\ref{three}.
+
+
+\section{Currents at fixed core stiffness}\label{currents}
+For the rest of the proof $s_e=0$ and $w_0>0$ is fixed. Write
+\[
+ \K B=(PB,\sqrt{2w_0}\C B),\quad H=\K^*\K,\quad Q_0=H^{-1},
+ \quad t=\frac1{2(1+12w_0)},\quad D=I-tH .
+\]
+Thus $I/2\le D\le I$. We use $\rho$ for bounds of size
+$C_{w_0}e^{-c_{w_0}/\beta}$, adjusting the constants when absorbing
+fixed powers of $\beta^{-1}$. We will specify where smallness is needed.
+
+\subsection{The two Gaussian formulas}
+The annihilator of $\cB$ consists of currents
+$\mathcal J=\{j\in(\T^*)^E:d^*j|_\Lambda=0\}$. In particular the
+exterior vertices impose no conservation equation. Formula~\eqref{poisson}
+for an edge test $G$ reads
+\begin{equation}\label{exactpoisson}
+ \E e^{iGB}=
+ \frac{\sum_{j\in\mathcal J} e^{-(j+G)^t Q_0(j+G)/(2\beta)}}
+      {\sum_{j\in\mathcal J} e^{-j^t Q_0j/(2\beta)}} .
+\end{equation}
+For position one may equivalently keep the Gaussian unshifted and
+require divergence $v(\delta_x-\delta_y)$ in the numerator, by shifting
+the current by $lv$.
+
+Split the unconstrained real Gaussian as in \eqref{smooth}, with
+covariances $Q_0D/\beta$ and $tI/\beta$. Denote the first law by
+$\gamma$. Periodizing the second on each edge and integrating $z$
+gives the positive function
+\begin{equation}\label{period}
+ W(Y)=\sum_{j\in\mathcal J}e^{-t\norm j^2/(2\beta)}e^{i\ip jY}.
+\end{equation}
+Under $\nu=W\gamma/\gamma(W)$ the field $Y$ has the law
+\[
+ Y=DB+\zeta,\qquad \zeta\sim{\cal N}(0,tD/\beta)
+ \quad\text{independent of the original }B .
+\]
+As in \eqref{smoothchar} this follows by conditioning on the sum.
+In particular
+\begin{equation}\label{fourierchar}
+ \E e^{iGB}= e^{tGD^{-1}G^t/(2\beta)}
+ \frac{\gamma(e^{iGD^{-1}Y}W(Y))}{\gamma(W)} .
+\end{equation}
+
+Decompose nonzero currents into vertex-connected components $P'$, each
+obeying conservation at interior vertices. Use \eqref{small} with
+$b_{P'}=\exp[-t\norm{j_{P'}}^2/(8\beta)]$. Indeed with
+$\ell_*=4\pi/\sqrt3$ the shortest nonzero reciprocal length and
+$L(s)=\sum_{v\in\T^*\setminus\{0\}}e^{-s|v|^2}$, the left side is bounded by
+\[
+ \sum_{n\ge1}[36 e^8 L(t/(8\beta))]^n,\qquad
+ L(s)\le L(1)e^{-(s-1)\ell_*^2}\quad(s\ge1).
+\]
+This is at most $\rho\le1/8$ for small $\beta$. The same bound with
+changed constants covers fixed polynomial factors in total size or
+current length whenever part of the Gaussian decay is reserved. Indeed
+$\sum_e|j_e|\le\ell_*^{-1}\norm j^2$ on each component. All real-axis
+series used below may thus be differentiated any fixed number of times
+with the indicated polynomial losses.
+
+\subsection{Position and infinitesimal strain}
+For a position insertion use the sourced currents in \eqref{period}.
+Fix all components touching the two sources. Their total size $n$ is
+at least $\min(r,d_x+d_y)$ by summing divergences. The remaining sum
+deletes polymers meeting their vertices, at cost at most $e^{2\rho n}$
+relative to $W(Y)$. The same count $3(n+1)36^n$ as in
+Section~\ref{liquid} and the nonzero weight $L(t/(2\beta))$ per edge
+give \eqref{posfine} pointwise relative to $W$, hence after integration.
+Positivity follows from \eqref{exactpoisson}.
+
+For the strain derivative set $U_e=Fa_e$ on active edges, zero elsewhere.
+Use the parameter $s$ in $f_{\Lambda,F}$ and change variables to
+$B'=B+sU$. The core then sees $\C B'-s\C U$ and the Fourier
+phases acquire the translation by $-sU$. With
+\[
+ b=2w_0\C^*\C U,\qquad m=Q_0b,\qquad
+ R_F=2w_0\norm{\C U}^2-\ip b{Q_0 b},
+\]
+completion of the square gives
+\begin{equation}\label{strainratio}
+ \frac{Z(s)}{Z(0)}
+ =e^{-\beta s^2 R_F/2}\E_j e^{is\ip j{m-U}},
+\end{equation}
+where the current law is the normalized denominator of
+\eqref{exactpoisson}. The constant $R_F$ is the minimum of
+$\norm{PB'}^2+2w_0\norm{\C(B'-U)}^2$. With $b_\partial$ the number of
+bonds crossing the boundary,
+\[
+ 0\le R_F,\qquad R_F+\norm{\K m}^2
+ =2w_0\norm{\C U}^2\le C_{w_0} b_\partial |F|^2 .
+\]
+Only faces missing an active bond can contribute. Differentiating
+\eqref{exactpoisson} twice at zero gives
+$\Cov B=\beta^{-1}Q_0-\beta^{-2}Q_0(\Cov j)Q_0$.
+Its positivity implies $\E_j\ip j m^2\le\beta\norm{\K m}^2$.
+
+To treat $U$ differentiate $\gamma(W(Y+sU))/\gamma(W)$ twice at zero.
+The identity $W''/W=(\log W)''+((\log W)')^2$ on the real axis gives
+\[
+ \E_j\ip j U^2\le\sup_Y|(\log W(Y+sU))''_{s=0}|
+             \le C\rho b_\partial |F|^2 .
+\]
+A component without exterior vertices pairs to zero with the gradient
+$d(Fx)$. Every contributing list therefore touches a crossing edge.
+The two derivatives cost at most $|F|^2(\sum_{P',e}|j_{P',e}|)^2$
+with multiplicities, covered by the rooted bound of Section~\ref{tree}.
+As the strain depends only on $F_{\rm sym}=(F+F^t)/2$, we conclude
+\begin{equation}\label{response}
+ 0\le f_{\Lambda,F}''(0)
+ =R_F/N+\E_j\ip j{m-U}^2/(\beta N)
+ \le C_{w_0}(1+\rho/\beta)|F_{\rm sym}|^2 b_\partial/N.
+\end{equation}
+This proves the response assertion whenever the boundary fraction vanishes.
+
+\section{The leading angular exponent}\label{exponent}
+\subsection{The free rotation mode}
+For a finitely supported row $G$ the dual norm
+$GQ_0G^t=\sup_B(2GB-\norm{\K B}^2)$ is at most the full-plane value
+by zero extension. Use cells based at positive bond tails. The two
+faces of the zero cell have vertices $(0,b_1,b_2)$ and
+$(b_1,b_1+b_2,b_2)$. With $z_j=e^{ik\cdot b_j}$ the curl symbol is
+\[
+ \C(k)=\begin{pmatrix}1&-1&z_1\\-z_2&z_1&-z_1\end{pmatrix}\otimes I_2 .
+\]
+The triangle calculation of Lemma~\ref{local} shows that $H(k)>0$
+off zero on the reciprocal torus, since a zero-energy wave must be a
+constant rotation. The kernel at zero is spanned by
+$R_0=(Jb_j)_{j=1}^3$.
+
+Fix the coefficient of $R_0$ to be one and minimize the symbol energy
+over $R_0^\perp$. The complementary block is smoothly invertible near
+zero, so the minimizer is $R_0+O_{w_0}(|k|)$. The sum of the two curls
+at the minimizer is
+\[
+ i\big[(k\cdot b_1)Jb_2-(k\cdot b_2)Jb_1\big]+O_{w_0}(|k|^2)
+ =-iAk+O_{w_0}(|k|^2),
+\]
+since the sum of the two rows vanishes at zero. The squared norms of
+the curls sum to at least half the squared norm of this vector.
+The trial bonds $e^{ik\cdot b_j/2}Jb_j$, divided by their $R_0$
+coefficient, have zero stretch and both curls equal to
+$-iAk/2+O(|k|^2)$ by substitution. Hence the minimized squared norm is
+\begin{equation}\label{slow}
+ w_0 A^2|k|^2+O_{w_0}(|k|^3).
+\end{equation}
+The angular row takes value $1+O_{w_0}(|k|)$ on the minimizer.
+Splitting off the complementary block gives its inverse quadratic
+form $1/(w_0A^2|k|^2)+O_{w_0}(|k|^{-1})$.
+
+Apply this to the difference of two rotations. The Fourier measure
+is $A\,d^2k/(2\pi)^2$ and the difference gives
+$2(1-\cos(k\cdot(x-y)))$. Below radius $1/r$ use the quadratic bound.
+Up to a fixed small radius the cosine has angular average
+$O((r|k|)^{-1/2})$ for $r|k|\ge1$. To see this bound, remove arcs
+of width $(r|k|)^{-1/2}$ around the two stationary points of
+$\cos\theta$ and integrate $e^{ir|k|\cos\theta}$ by parts on the
+remainder. Both the endpoint terms and the integral of the derivative
+of $1/(r|k|\sin\theta)$ obey this bound. Away from zero the symbol
+inverse is bounded. Thus
+\begin{equation}\label{freebound}
+ (\omega_x-\omega_y)Q_0(\omega_x-\omega_y)^t
+ \le\frac{\log(2+r)}{\pi A w_0}+C_{w_0},
+\end{equation}
+where the rotations stand for linear rows. Equation~\eqref{poisson}
+now proves the lower bound in \eqref{six}.
+
+\subsection{An imaginary rotation on two disks}
+Let $x_1=x,x_2=y$, $\alpha_1=6$, $\alpha_2=-6$ and
+$G=\sum_i\alpha_i\omega_{x_i}$. Put $R_d=\delta r/12$ and assume
+$R_d\ge10$. With an integer $h\ge2$ define
+\[
+ L_e=\sum_{i=1}^2\lambda_i Ja_e
+ [\log(R_d/\max(h,|p_e-x_i|))]_+,\qquad
+ \lambda_i=\frac{\alpha_i}{2\pi A w_0},\qquad U=DL .
+\]
+For $h<R_d$,
+\begin{equation}\label{sharpenergy}
+ GL=\sum_i\alpha_i\lambda_i\log(R_d/h),\qquad
+ \norm{\K L}^2=2\pi A w_0\sum_i\lambda_i^2\log(R_d/h)
+                  +O_{w_0}(\textstyle\sum_i\lambda_i^2).
+\end{equation}
+Indeed $PL=0$. With $\theta$ the scalar profile of one disk, the face
+curl is $-(A/2)\nabla\theta(p_f)+O(|\lambda_i|/s^2)$ at distance $s$
+in the smooth annulus. Midpoint integration of an affine profile is
+exact on the three sides, and $\oint\theta J\,dx=-\int\nabla\theta$
+on the triangle. The Hessian controls the remainder. The squared
+error including the cross term is $O(\lambda_i^2/s^3)$ and summable.
+There are two faces per cell of area $A$, so comparing with the area
+integral gives $\sum_f s^{-2}=(4\pi/A)\log(R_d/h)+O(1)$ in that
+annulus, with cellwise error $O(s^{-3})$. Bands of width three about
+the cutoffs have $O(h)$ and $O(R_d)$ faces and oscillations bounded
+by $C|\lambda_i|/h$ and $C|\lambda_i|/R_d$, respectively. This also
+covers overlapping bands. For $h\ge R_d$ take $L=0$.
+
+\subsection{Summing over the required inner radius}
+Write $d(P')$ for the minimum distance from the vertices of a component
+to either center. For a small fixed $a\le1/20$ retain at radius $h$
+only components satisfying
+\begin{equation}\label{allowed}
+ n_{P'}\le a(h+d(P')).
+\end{equation}
+Let the resulting Fourier sum be $W_h$. When $U$ meets such a component
+and $h<R_d$, the component is interior since $d(P')\le R_d+3$ and
+the disks have clearance at least $12R_d$. The current pairs to zero
+with any constant rotation $d(Jx)$. As in \eqref{loglocal}, $HL$ near
+distance $s$ from the closer center has size at most
+$C_{w_0}\max|\lambda_i|/(h+s)$. Subtract the rotation at one vertex.
+The oscillation across a connected support of diameter at most $n_{P'}$
+gives
+\begin{equation}\label{flowder}
+ |\ip{j_{P'}}U|\le C_{w_0}\max|\lambda_i|
+ \frac{n_{P'}}{h+d(P')}\sum_e|j_{P',e}| .
+\end{equation}
+Choose $a$ so small that this is at most $t\norm{j_{P'}}^2/8$.
+Thus on $Y+i uU/\beta$, $0\le u\le1$, the retained weights have
+modulus at most $e^{-3t\norm{j_{P'}}^2/(8\beta)}$. This leaves room
+for two derivatives in addition to the envelopes of Section~\ref{currents}.
+
+For either $W_h$ or a sign-symmetric further deletion $W'$,
+\begin{equation}\label{wh}
+ \log|W'(Y+iU/\beta)|-\log W'(Y)
+ \le C_{w_0}\rho\beta^{-2}(1+\log_+(R_d/h)).
+\end{equation}
+Here $\log_+ t=\max(0,\log t)$. The first derivative in the imaginary
+direction has zero real part at the real axis. For the second derivative
+of a list of total size $n$, use
+$(\sum_{P'}|\ip{j_{P'}}U|)^2\le n\sum_{P'}|\ip{j_{P'}}U|^2$,
+counting occurrences. Mark the squared component as root and choose a
+vertex incident to the shift on it. At its distance $s$ we have
+$h+s\le2(h+d(P'))$. In \eqref{flowder} the factors $n,n_{P'}^2$
+and the current sums are absorbed by \eqref{small} and the reserved
+Gaussian decay. Summing over vertices costs at most
+$C\sum_{s=0}^{\lceil R_d\rceil+3}(s+1)/(h+s)^2$.
+This proves \eqref{wh} by integrating twice, with zero cost for $U=0$.
+
+On the real axis $|\log W_h-\log W|\le C_a\rho$ uniformly in volume.
+Indeed a violating component of size $n'$ has a vertex within $n'/a$
+of a center, so there are at most $C(1+n'/a)^2$ possible roots and
+the exponential tail of the rooted estimate is summable. For $h>2$,
+at the shift belonging to $h$, both $W_h$ and $W_{h-1}$ satisfy the
+same envelope. Every list in the difference of their logarithms
+contains a component violating \eqref{allowed} at $h-1$, hence of size
+$n'>a(h-1)$. The same root count and the $e^{4n}$ margin give a bound
+$C_a\rho e^{-a(h-1)}$ on that logarithmic difference even on the
+shifted line. Using $|e^z-1|\le |z|e^{|z|}$ gives
+\begin{align*}
+ |(W_h-W_{h-1})(Y+iU/\beta)|
+ &\le C_a e^{-a(h-1)} W(Y)\\
+ &\quad{}\times
+ \exp\{C_a\rho+C_{w_0}\rho\beta^{-2}(1+\log_+(R_d/h))\}.
+\end{align*}
+For $h=2$ the same estimate holds for $W_2$ after changing $C_a$.
+
+Decompose $W=W_2+\sum_{h>2}(W_h-W_{h-1})$ in \eqref{fourierchar}.
+In finite volume the sum stops because the support size is bounded.
+Shift each group separately by $iDL/\beta$ at its own radius.
+Periodized current sums converge normally on every bounded imaginary
+strip in finite volume, and the Gaussian justifies the contour shift.
+The extra modulus is
+\[
+ \exp\{(-GL+L^tHDL/2)/\beta\}
+ \le \exp\{(-GL+\norm{\K L}^2/2)/\beta\}.
+\]
+Equations \eqref{sharpenergy} and \eqref{wh} bound the normalized
+contribution by $C_{\beta,w_0}e^{-a(h-1)}\max(1,R_d/h)^{-b}$, where
+\[
+ b=\frac{\sum_i\alpha_i^2}{4\pi A w_0\beta}
+            -C_{w_0}\rho/\beta^2
+ \ \ge\ (1-\eps)\eta_0 .
+\]
+The prefactor of \eqref{fourierchar} is bounded independently of the
+box since $\norm{D^{-1}}\le2$ and $\norm G$ is bounded. Finally
+$\sum_{h\ge2} h^b e^{-a(h-1)}<\infty$ for fixed parameters. This proves
+\eqref{six} without a logarithmic loss in distance.
+
+
+\section{The Burgers structure factor}\label{spectrum}
+The free soft mode in \eqref{slow} fixes the longitudinal direction.
+To prove existence of the coefficient at fixed small $\beta$ we need
+more than an upper bound on the covariance. We derive a series with a
+geometric remainder in operator norm. Each term has a volume limit even
+though the free projection has a discontinuity at zero.
+
+\subsection{A local perturbation in energy variables}\label{perturb}
+Let $\Pi$ be orthogonal projection onto $\ran\K$ in finite volume.
+Set
+\[
+ D_o=I-t\K\K^*,\qquad M=\Pi-t\K\K^*=D_o\Pi .
+\]
+Thus $0\preceq M\preceq I$ and on the range $M\succeq I/2$.
+Under $\nu$ in Section~\ref{currents}, $X=\K Y$ has the centered
+Gaussian law of covariance $M/\beta$ multiplied by $e^{V_\Lambda(X)}$
+and normalized, where $V_\Lambda(\K Y)=\log W(Y)$. Here we used
+$\K Q_0\K^*=\Pi$. There are seven output coordinates per full cell,
+three extensions and two vector curls.
+
+We construct an even extension to the full output space satisfying
+\begin{equation}\label{vbound}
+ \sup_i\left(\sup_X|\partial_i V_\Lambda|+
+ \sum_j e^{c|i-j|}\sup_X|\partial_i\partial_j V_\Lambda|+
+ \sum_{j,l} e^{c\max(|i-j|,|i-l|)}
+       \sup_X|\partial_i\partial_j\partial_l V_\Lambda|\right)
+ \le C_{w_0}\rho .
+\end{equation}
+Distances here are cell distances. There is a translation-invariant
+full-plane rule for these derivatives. At distance $d$ from the
+boundary the discrepancy of a finite row from this rule is bounded by
+$C_{w_0}\rho e^{-cd}$ in unweighted absolute sums, with $c$ decreased
+if needed, whenever the inputs match inside the box.
+
+For a component with no exterior endpoint, extend its current by zero.
+It is divergence free on the plane. Write it as $\C^*a$ by integrating
+on the dual lattice with $a=0$ in the unbounded component off its support.
+Each dual circuit has zero integral by summing divergences. For a
+component of $n$ edges the potential vanishes outside a ball of radius
+$C n$ and $|a_f|\le\sum_e|j_e|$ by a simple path from outside. Thus
+the phase is a linear function of the face blocks of $X$, with coefficient
+sum at most $C_{w_0}(1+n)^2\sum_e|j_e|$. This choice commutes with
+translations, lattice rotations and current reversal. Use zero on
+missing output coordinates.
+
+If a component meets the exterior, there is an inactive bond at an
+exterior endpoint by convexity of the box. Start from its zero transverse
+component and walk through adjacent stars along the connected support.
+The triangle identity in Lemma~\ref{local}, with $s=0$, expresses
+successive transverse differences in terms of nearby extensions and
+curls. At most $C(n+1)$ steps recover any needed transverse component.
+Longitudinal components are already outputs. This gives a linear phase
+with coefficient sum at most $C_{w_0}(n+1)\sum_e|j_e|$ in a ball of
+radius $C(n+1)$. Choose paths independently of the current sign.
+
+Insert these linear forms in the logarithmic series of
+Section~\ref{tree}. Pairing reversed currents makes it real and even.
+Each derivative costs at most the coefficient sum. A list of total size
+$n$ contributing at one coordinate has a support vertex within
+$C(n+1)$, giving at most $C(n+1)^2$ root locations. Its extended
+support has diameter $O(n+1)$. The spare exponential and Gaussian weights
+in Section~\ref{currents} absorb these factors and a small exponential
+in the diameter. This proves \eqref{vbound}. For the full-plane
+derivative series use only finite closed currents. A discrepancy at
+distance $d$ must involve a list of size at least $cd-C$, proving the
+boundary estimate. Only derivatives of this infinite sum are needed.
+
+\subsection{A finite-dimensional covariance identity}
+Write $b_\Lambda=\beta^{-1}\nabla V_\Lambda$ and
+$U_\Lambda=\beta^{-1}\nabla^2 V_\Lambda$. Choose $\beta$ small enough
+that the absolute row and column bounds for $U_\Lambda$ are at most
+$u=C_{w_0}\rho/\beta<1/4$. Include the fixed number of cell components
+in $C_{w_0}$. In particular $b_\Lambda$ is Lipschitz with constant $u$.
+Use independent two-sided Brownian motions $W_s$ on the output
+coordinates. On the range consider the stationary process
+\begin{align}
+ dX_s&=(-X_s+M b_\Lambda(X_s))\,ds+\sqrt{2M/\beta}\,dW_s ,
+ \label{diff}\\
+ X_s&=\beta^{-1/2}M^{1/2}Z_s+
+ \int_0^\infty e^{-a}M b_\Lambda(X_{s-a})\,da,\qquad
+ Z_s=\sqrt2\int_{-\infty}^s e^{v-s}\,dW_v .\label{fixed}
+\end{align}
+The second line constructs the process. Starting from zero iterate on
+functions of the noise up to time zero, using time translation for other
+times. The mean-square norm at one time is unchanged by these translations.
+Minkowski's inequality gives contraction constant $u$. The adapted
+limit solves the integrated first equation by splitting the integral
+at any earlier time. The Gaussian integral is the mean-square limit for
+a deterministic square-integrable kernel, with covariance
+$e^{-|s-s'|}I$ between times. A continuous version follows from the
+integrated equation with additive Brownian noise. For two initial values
+driven by the same noise, differentiation of the squared difference
+gives contraction by $e^{-(1-u)s}$ in norm.
+
+Here are details identifying the law and covariance. The proposed
+density $\nu_X$ on the range is proportional to
+$\exp(-\beta X^t M^{-1}X/2+V_\Lambda(X))$ with inverse on that range.
+For the transition operator $P_s$ of \eqref{diff} the generator is
+\[
+ \mathcal L f=(-X+M b_\Lambda)\cdot\nabla f+\beta^{-1}M:\nabla^2 f .
+\]
+Indeed the finite-time integral equation has a unique solution by
+Lipschitz iteration. Differentiating in the initial value once and twice
+gives bounded derivatives on compact time intervals by \eqref{vbound}
+and the linear integral inequalities for these derivatives.
+Thus $P_s f$ has two continuous derivatives for smooth $f$ with bounded
+first two derivatives, including linear $f$. In a short increment $h$
+the mean displacement from $X$ is $h(-X+M b_\Lambda(X))+o(h)$,
+the second moment matrix is $2hM/\beta+o(h)$ and the fourth moment
+is $O(h^2(1+|X|^4))$ for $h\le1$. These follow by integrating the
+drift, using its linear growth and the Brownian moments. Taylor expansion
+of $P_s f$ for this increment gives $\partial_s P_s f=\mathcal L P_s f$
+by the semigroup property. The remainder is uniform on compact sets
+by continuity of the second derivatives, and the moment bounds permit
+integration against Gaussian tails. Integration by parts gives
+\[
+ \int g\mathcal L f\,d\nu_X
+ =-\beta^{-1}\int\nabla g\cdot M\nabla f\,d\nu_X .
+\]
+Indeed the drift is $M/\beta$ times the logarithmic density gradient
+on the range. Taking $g=1$ and integrating in time proves invariance.
+Synchronous contraction identifies the law of \eqref{fixed} with
+$\nu_X$ by coupling two initial laws with finite second moments.
+
+For linear $f(X)=a^tX$, $g(X)=b^tX$ the quantity
+$\int gP_s f\,d\nu_X$ tends to the product of the means by coupling
+with an independent initial point. Its negative derivative is
+$\beta^{-1}\E[a^t\mathcal J_s M b]$, where the initial-value derivative
+solves
+\[
+ \dot{\mathcal J}_s=(-I+M U_\Lambda(X_s))\mathcal J_s,\qquad
+ \mathcal J_0=I .
+\]
+Only its action on the range matters. Integrating over time and
+iterating this linear equation yields
+\begin{align}
+ \beta\Cov X&= M+
+ \sum_{n\ge1}\int_{\Delta_n} e^{-s}
+ \E[M U_\Lambda(X_{s_n})M\cdots M U_\Lambda(X_{s_1})M]\,d\mathbf s ,
+ \label{series}\\
+ \Delta_n&=\{0<s_1<\cdots<s_n<s<\infty\},\qquad
+ d\mathbf s=ds_1\cdots ds_n\,ds .\nonumber
+\end{align}
+There are $n$ Hessians and $n+1$ factors $M$. The integral of the
+weight is $\int_0^\infty e^{-s}s^n/n!\,ds=1$. Thus the $n$th correction
+has operator norm at most $u^n$, justifying integration of the series.
+
+Since $\K D=D_o\K$, the conditional noise formula of
+Section~\ref{currents} gives
+\begin{equation}\label{physical}
+ \beta\Cov(\K B)
+ = D_o^{-1}\,[\beta\Cov X-t\K\K^*D_o]\,D_o^{-1}.
+\end{equation}
+The leading term becomes $\Pi$ since $M-t\K\K^*D_o=D_o^2\Pi$.
+In each correction only the two outer factors $M$ are replaced by
+$\Pi$, as $D_o^{-1}M=\Pi$.
+
+
+\subsection{The limit of plane-wave tests}\label{limit}
+Extend finite arrays by zero to the plane. On the plane $\Pi$ denotes
+projection onto the closure of the range, with symbol
+\[
+ \Pi(p)=\K(p)H(p)^{-1}\K(p)^*\quad(p\ne0).
+\]
+This follows by frequency-wise projection, first cutting off a
+neighborhood of zero and then shrinking it. Distinguish this multiplier
+from the finite projection $\Pi_\Lambda$, and likewise for $M$. The
+finite $\K_\Lambda$ is the full $\K$ restricted to active inputs, since
+no such input contributes on an inactive face or edge.
+
+Use an independent copy of the seven noise paths per cell and let
+$\tau_x$ denote spatial translation of the sample. In the Hilbert space
+$\HH_0=L^2(\text{noise};\mathbb C^7)$ an amplitude $F$ represents
+the random field $e^{ik\cdot x}F\circ\tau_x$. For a bounded deterministic
+multiplier $T$ used below define $T^{[k]}$ on these amplitudes as follows.
+It acts by $T(k)$ on constants when $k\ne0$. Choose a countable
+orthonormal basis containing the constant one on the single-cell
+probability space. Products with finitely many nonconstant factors span
+by cylinder approximation. Each nonconstant product has a free orbit
+under spatial shifts since its finite nonempty support has no period.
+Distinct translates are orthogonal basis elements. Thus the centered
+space splits into copies of the regular representation with seven
+components. On each orbit transform $\sum_z a_z\psi_0\circ\tau_z$ to
+$\widehat a(p)=\sum_z a_z e^{ip\cdot z}$ and use $T(p+k)$.
+The operator norm is bounded by the multiplier bound. For the multipliers
+here there is strong convergence on centered inputs as $k\to0$ by
+dominated convergence, since their symbols are continuous off zero.
+
+Use \eqref{fixed} on this space at $k=0$, setting the constant block
+of $M^{[0]}$ and its square root to zero for now. This choice has no
+effect. Starting at zero all iterates are odd under simultaneous
+reversal of the centered noises, since the full-plane gradient rule is
+odd. In particular all inputs to the multipliers are centered.
+The full-plane $b$ evaluated at a stationary field has Lipschitz constant
+at most $u$ in the one-cell $L^2$ norm by summing the uniform derivative
+bounds over displacements, increasing the fixed constant in $u$ if
+needed. Time shifts again preserve the norm. Thus \eqref{fixed} defines
+a unique such stationary solution $\bar X_s$. The random Hessian acts
+on wave amplitudes by
+\begin{equation}\label{randomop}
+ \mathcal U_s^{[k]} F=
+ \sum_z e^{ik\cdot z} U_{0z}(\bar X_s)(F\circ\tau_z),
+\end{equation}
+where $U$ is the full-plane Hessian divided by $\beta$, with cell
+indices $0,z$. This operator has norm at most $u$ and is norm continuous
+in $k$ by \eqref{vbound}.
+
+We justify that these operations compute the limits of the finite-volume
+products. For side length $L$ let $I_L$ cut a field to the $N=L^2$
+cells with origins in the box. Use the norm
+$(N^{-1}\E\norm{\cdot}^2)^{1/2}$ on truncated arrays. A layer of $O(L)$
+entries with uniformly bounded second moments has vanishing norm.
+
+\paragraph{Deterministic inputs.}
+Fix $k\ne0$ on the reciprocal torus. Split a constant amplitude as
+$\K(k)a+c$ with $\K(k)^*c=0$. The truncated first wave differs from
+$\K_\Lambda I_L(e^{ik\cdot x}a)$ only in a bounded-width boundary
+layer. For the second wave form the matrix trigonometric polynomial
+\[
+ T(p)=\det H(p)\,I-\K(p)\operatorname{adj}H(p)\K(p)^* .
+\]
+It satisfies $\K^*T=0$ identically. Apply this finite-range operator
+to $I_L(e^{ik\cdot x}c/\det H(k))$. The result agrees with the
+truncated second wave except for a boundary layer and is orthogonal
+to the finite image, including its boundary outputs. The constants
+in these errors may depend on $k$, fixed at this step. Projection gives
+\begin{equation}\label{wave}
+ \norm{\Pi_\Lambda I_L(e^{ik\cdot x}v)-
+ I_L(e^{ik\cdot x}\Pi(k)v)}/\sqrt N\longrightarrow0 .
+\end{equation}
+
+\paragraph{Centered inputs.}
+For a finite linear combination in a basis orbit, the squared error
+for the corresponding random wave is, by orthogonality and Parseval,
+\[
+ \int\frac1N\left\|
+ \Pi_\Lambda I_L(e^{i(p+k)\cdot x}\widehat a(p))-
+ I_L(e^{i(p+k)\cdot x}\Pi(p+k)\widehat a(p))
+ \right\|^2\,d\mu(p),
+\]
+where $\mu$ is normalized torus measure. Indeed a shift by $x$ in the
+orbit index multiplies its transform by $e^{ip\cdot x}$. The integrand
+is bounded by $4|\widehat a(p)|^2$ and tends to zero by \eqref{wave}
+except at a null set. Contraction and density extend the conclusion
+to every centered input, including at $k=0$. For
+$\K_\Lambda\K_\Lambda^*$ the same convergence follows from bounded
+range. It follows for $M_\Lambda$ by subtraction and for
+$M_\Lambda^{1/2}$ by polynomial approximation of $\sqrt{x}$ on $[0,1]$.
+For products at $k=0$ all deterministic multiplier steps above preserve
+centered inputs.
+
+\paragraph{Random factors.}
+Couple the box and plane with the same noises. At fixed time the
+noise term in \eqref{fixed} converges in the normalized norm by the
+centered result, with $O(L)$ extra active coordinates at the boundary.
+Iterate \eqref{fixed} from zero in both spaces. For the nonlinear step
+first use the uniform Lipschitz bound on the difference of inputs.
+With identical truncated inputs the remaining error tends to zero by
+the boundary estimate after \eqref{vbound}, summing the squared
+exponential tail over rows. Extra boundary rows are uniformly bounded
+for the drift. Apply the deterministic multiplier convergence just proved.
+Stationarity and the unit mass of the time kernel give convergence by
+induction for each finite iterate. The tail after $m$ steps is bounded
+by $u^m/(1-u)$ times the norm of the first iterate, uniformly in volume.
+Hence
+\[
+ N^{-1}\E\norm{X_s^\Lambda-I_L\bar X_s}^2\longrightarrow0 .
+\]
+For a bounded amplitude, changing the Hessian input from $X_s^\Lambda$
+to $I_L\bar X_s$ now gives a vanishing error. By the third derivative
+bound the output error in each row is bounded by a constant times the
+amplitude bound times a convolution of absolute input errors with a
+summable exponential kernel. The remaining row discrepancy and missing
+wave tail at the boundary vanish by \eqref{vbound}. For general
+amplitudes use $L^2$ truncation and the uniform Hessian operator bound.
+This proves convergence to \eqref{randomop} on each truncated wave.
+It does not require independence of the wave and the Hessian.
+
+At fixed nonzero $k$ replace each factor in a finite product from
+right to left, controlling previously incurred errors by operator norms.
+The bounds $u^n$ permit the time integrals and the series to pass to
+the limit. Write $\mathcal R(k)$ for the matrix obtained by inserting
+constant amplitudes and taking expectation of the output in the resulting
+series for \eqref{physical}. Its leading term is $\Pi(k)$. In the
+corrections of \eqref{series} the outer multipliers are $\Pi^{[k]}$,
+the inner ones $M^{[k]}$, and the Hessians are \eqref{randomop}.
+Expectation is taken once for the whole product.
+
+Let $p_+,p_-$ be the face centers of the zero cell. Define
+\[
+ L(k)(a,b_+,b_-)=-\frac{e^{-ik\cdot p_+}b_+
+                   +e^{-ik\cdot p_-}b_-}{\sqrt{2w_0}} .
+\]
+Since $q=-\C B$, testing with the positive phase in Theorem~\ref{fine}
+gives
+\begin{equation}\label{matrix}
+ \beta S(k)=L(-k)\mathcal R(-k)L(-k)^* .
+\end{equation}
+Indeed the finite quadratic test has input wave $e^{-ik\cdot x}$
+with the conjugate-transposed face row. The full cells and active
+faces differ by only a boundary layer. The uniform covariance bound
+in \eqref{physical} makes its contribution vanish. This proves
+existence at each such wave number.
+
+\subsection{The directional limit}\label{direction}
+Let $e$ be a real unit vector and put $p_e=(0,e/\sqrt2,e/\sqrt2)$ in
+output coordinates. Let $\Pi_f$ project onto $\ran\K(0)$ and set
+$M_f=\Pi_f-t\K(0)\K(0)^*$. As $k\to0$ with $k/|k|\to e$,
+\begin{equation}\label{directional}
+ \Pi(k)\longrightarrow\Pi_f+p_ep_e^*,\qquad
+ M(k)\longrightarrow M_f+p_ep_e^* .
+\end{equation}
+Indeed the image of $R_0^\perp$ has dimension five with a smooth
+projection near zero. The image of the minimizer in \eqref{slow} is
+orthogonal to it. Its difference from the image of the normalized
+midpoint trial has squared norm equal to the excess trial energy.
+Both images are smooth in $k$. Their difference is $O(|k|^{3/2})$
+by \eqref{slow} and the trial estimate, so its linear term vanishes.
+It is therefore $O(|k|^2)$. The unit image of the minimizer is
+$-i p_{k/|k|}+O_{w_0}(|k|)$. This proves \eqref{directional}.
+Now $L(0)\Pi_f=0$ and $L(0)p_e=-e/\sqrt{w_0}$.
+
+On centered amplitudes the deterministic factors converge strongly by
+Section~\ref{limit}. On constants use \eqref{directional}. Let
+$\mathcal M_e$ act by the centered zero-frequency rule and by
+$M_f+p_ep_e^*$ on constants. Since \eqref{randomop} is norm continuous,
+the right side of \eqref{matrix} has directional limit
+$\chi_\beta ee^t/w_0$, with
+\begin{equation}\label{chi}
+ \chi_\beta=1+\sum_{n\ge1}\int_{\Delta_n} e^{-s}
+ \ip{p_e}{\mathcal U_{s_n}^{[0]}\mathcal M_e\cdots
+          \mathcal M_e\mathcal U_{s_1}^{[0]}p_e}_{\HH_0}\,d\mathbf s .
+\end{equation}
+For $n=1$ there is a single Hessian. Changing $e$ to $-e$ gives the
+same expression. The tail beyond order $m$ is at most $u^{m+1}/(1-u)$.
+
+To verify independence of $e$, split each intermediate $\mathcal M_e$
+into its common part and the rank-one projection onto the constant
+$p_e$. Inserting a projection splits the scalar inner product into two.
+Each resulting segment is a real quadratic form in $e$. It is invariant
+under rotation by $\pi/3$. Indeed the full-plane closed-current
+extension uses the unique potential vanishing at infinity. Rotating
+the lattice permutes bonds and faces, reverses oriented increments as
+needed and rotates vector outputs. It intertwines $\K$ with these
+actions and preserves the noise law. The centered multiplier action
+commutes with the induced symmetry at zero frequency. This follows
+first for finite-range equivariant operators and then for $M$ by
+approximating its symbol with
+$\K(p)(H(p)+\epsilon I)^{-1}\K(p)^*-t\K(p)\K(p)^*$.
+For fixed $\epsilon>0$ approximate the inverse uniformly by polynomials
+in $H$ and then use bounded convergence on centered inputs as
+$\epsilon\downarrow0$. The common constant block $M_f$ also commutes.
+When a face changes cell, the amplitude includes the corresponding
+shift of the noise origin, which leaves constants unchanged. Thus the
+unique odd solution of \eqref{fixed} and the Hessian rule transform
+equivariantly. This proves invariance of each segment even at fixed
+times. The symmetric part of a real two-dimensional matrix commuting
+with this rotation is scalar. Each segment is therefore constant on
+the unit circle. The geometric tail proves the same for \eqref{chi}.
+Compactness of the circle gives the $o(1)$ in \eqref{spec} along
+arbitrary sequences.
+
+Finally \eqref{poisson} implies $\beta\Cov(\K B)\preceq\Pi_\Lambda$.
+Pass to plane waves and then use \eqref{directional} to get
+$\chi_\beta\le1$. The geometric bound gives
+$\chi_\beta\ge1-u/(1-u)$. For a unit vector perpendicular to $k$ the
+row of $L(-k)$ in that direction is $O_{w_0}(|k|)$ on both the smooth
+five-dimensional image and the remaining unit image, by the estimates
+above. Squaring proves the stated transverse bound. This completes
+Theorem~\ref{fine}.
+
+
+\clearpage
+\section{Numerical checks and open questions}
+\subsection{Finite checks}
+The proofs use no numerical input. At $k=0.0005(0.8,0.6)$ and $w_0=1$
+the free symbol gives $4.00000049$ for $|k|^2$ times the inverse quadratic
+form on the unit rotation, consistent with $3/(w_0A^2)=4$. The free
+longitudinal and transverse values of $\beta S$ are $1.00000000$ and
+$1.93\cdot10^{-7}$.
+
+On a single star with one free site the coupled sum through
+$\sum_f(|Q_f|^2+c_f^2)\le8$ contains $286197$ neutral configurations,
+of which $245216$ have nonzero $c$. At $\beta=4.8$, $w_0=1$ the
+one-point angular mean is $0.99951423$ at $E_d=1$ and $0.99958268$
+with $c=0$. For $E_d\ge1$ the absolute truncation error for either
+mean is at most $2e^{-9(4.8-1)}(6.5)^5<3.26\cdot10^{-11}$. Indeed the
+first five labels determine the last, the zero sector has weight one
+after the common Gaussian integral, and
+$\sum_{a,b,c\in\Z}e^{-a^2-ab-b^2-c^2}<6.5$ by summing through
+coordinate size nine and bounding the remainder by geometric tails
+using $a^2+ab+b^2\ge(a^2+b^2)/2$. The bound excludes roundoff.
+
+\subsection{Open questions}
+Does every $\beta_{\rm liq}<\beta<\beta_{\rm ord}$ give a hexatic?
+Does the positional exponential threshold coincide with the onset of a
+power lower bound and with $\beta_{\rm ord}$? The estimates leave open
+the behavior at the endpoints and the proposed universal jump in the
+renormalized Young modulus.
+
+For fixed $K\ge K_*$ and small $\beta$, what is the least dimensionless
+disclination cost needed for an angular power lower bound? Equations
+\eqref{hexcondition} and \eqref{hot} leave a gap between a constant
+and a logarithm of $1/\beta$. For the crystal without disclinations,
+does $-\log G_6^0/\log r$ have a limit deep in the bulk at fixed high
+temperature, and is it $\eta_0\chi_\beta$? A further question is whether
+both steps persist with finite rotations and nonlinear elasticity.
+
+\appendix
+\section{Notation}
+\begingroup
+\small
+\noindent
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}p{.27\linewidth}p{.68\linewidth}@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$\T,\T^*,A$ & Lattice, reciprocal lattice including $2\pi$, cell area $\sqrt3/2$\\
+$e=ij,a_e,o_f$ & Positive bond, its direction, chosen base vertex of a face\\
+$J,R,p$ & Right-angle rotation, $\sqrt3 J$, angular frequency $2\pi/\sqrt3$\\
+$d,\C,\C^*$ & Site difference, oriented circulation, left minus right\\
+$\Lambda,E,\F$ & Free sites, active bonds, active faces\\
+$u,\sigma,s,z$ & Displacement, slip, integer change of lift, displacement modulo $\T$\\
+$B,PB,\cB$ & Distortion, extension, group of compatible distortions\\
+$q,c,b,Q$ & Slip curl, disclination, Burgers vectors at the origin and at $o_f$\\
+$H_{e,x},\Omega,\omega,g$ & Endpoint rotation, star average, its $s=0$ value, invariant difference\\
+$\beta,w_0,E_d,K,D_d$ & Inverse temperature, two core energies and their products with $\beta$\\
+$G_v,G_\theta,G_\alpha^0$ & Position, orientation and relative rotation at $c=0$\\
+$r,d_x,\delta$ & Pair distance, exterior distance, bulk clearance fraction\\
+$l,l_0,\psi$ & Integer path, closed projection and dual potential of the remainder\\
+$L,N,W_N$ in Section~\ref{blocksec} & Block side, number $L^2$ of fine faces,
+probability of the total charge\\
+$\rho,S,D,W,\A$ in Section~\ref{separation} & Cluster, support, diameter scale, squared size, packing sum\\
+$\chi,\phi,\psi,\tau$ in \eqref{airy} & Stress potential, two face tests and bond stress\\
+$U,A_{\rm full},\DD$ & Minimizer map, energy coordinates, squared modular differences\\
+$\K,H,Q_0$ & Energy map at $s=0$, its Gram operator and finite inverse\\
+$\Pi,M$ & Range projection, scaled covariance of the free smoothed field\\
+$N,S_\Lambda(k),\chi_\beta$ & Site count, Burgers structure factor, longitudinal coefficient\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{6pt plus 1pt minus 1pt}
+\bibitem{AO}
+M.~P. Ariza and M.~Ortiz.
+\doi{10.1007/s00205-005-0391-4}{Discrete crystal elasticity and discrete dislocations in crystals}.
+Arch. Ration. Mech. Anal. \textbf{178} (2005), 149--226.
+\bibitem{Bai}
+X.~Bai.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6410}{Existence of the solid phase and dual-field delocalization in the two-dimensional vector Coulomb gas of dislocations}.
+Physics Commons, PC-90739, submission 6410 (2026).
+\bibitem{DK}
+J.~Dietel and H.~Kleinert.
+\href{https://arxiv.org/abs/cond-mat/0508780v3}{Triangular lattice model of two-dimensional defect melting}.
+arXiv:cond-mat/0508780v3 (2006).
+\bibitem{FS}
+J.~Fr\"ohlich and T.~Spencer.
+\doi{10.1007/BF01208273}{The Kosterlitz--Thouless transition in two-dimensional Abelian spin systems and the Coulomb gas}.
+Commun. Math. Phys. \textbf{81} (1981), 527--602.
+\bibitem{GT}
+A.~Giuliani and F.~Theil.
+\doi{10.4171/JEMS/1169}{Long range order in atomistic models for solids}.
+J. Eur. Math. Soc. \textbf{24} (2022), 3505--3555.
+\bibitem{HN}
+B.~I. Halperin and D.~R. Nelson.
+\doi{10.1103/PhysRevLett.41.121}{Theory of two-dimensional melting}.
+Phys. Rev. Lett. \textbf{41} (1978), 121--124.
+\bibitem{He}
+Q.~He.
+\href{https://hexagonmath.org/2612.01830v3}{Orientational order in the hard-disk gas}.
+Hexagon 2612.01830v3 (2026).
+\bibitem{KP}
+V.~Kharash and R.~Peled.
+\href{https://arxiv.org/abs/1711.04720v1}{The Fr\"ohlich--Spencer proof of the Berezinskii--Kosterlitz--Thouless transition}.
+arXiv:1711.04720v1 (2017).
+\bibitem{KT}
+J.~M. Kosterlitz and D.~J. Thouless.
+\doi{10.1088/0022-3719/6/7/010}{Ordering, metastability and phase transitions in two-dimensional systems}.
+J. Phys. C \textbf{6} (1973), 1181--1203.
+\bibitem{NH}
+D.~R. Nelson and B.~I. Halperin.
+\doi{10.1103/PhysRevB.19.2457}{Dislocation-mediated melting in two dimensions}.
+Phys. Rev. B \textbf{19} (1979), 2457--2484.
+\bibitem{Sun}
+X.~Sun.
+\doi{10.5281/zenodo.25662052}{Long-range orientational order in a two-dimensional crystal with dislocations}.
+Zenodo 25662052 (2026).
+\bibitem{Young}
+A.~P. Young.
+\doi{10.1103/PhysRevB.19.1855}{Melting and the vector Coulomb gas in two dimensions}.
+Phys. Rev. B \textbf{19} (1979), 1855--1866.
+\bibitem{ZR}
+Z.~Zhai and L.~Radzihovsky.
+\href{https://arxiv.org/abs/1905.00905}{Two-dimensional melting via sine-Gordon duality}.
+arXiv:1905.00905 (2019).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,18 @@
+gauge and Airy: max residual 1.421e-14
+local 6x6 nullity 36 max quotient 5.85204597
+block L=2, N=4, twice max quotient 2.7807764
+block L=4, N=16, twice max quotient 21.798325
+block L=8, N=64, twice max quotient 176.43548
+block L=16, N=256, twice max quotient 1373.7371
+tilt K=2 shift=0.0 N=88 grid=256 u(centre)=+0.0143334 N*u=+1.26134
+tilt K=2 shift=0.0 N=346 grid=256 u(centre)=+0.00349516 N*u=+1.20932
+tilt K=2 shift=0.0 N=1382 grid=256 u(centre)=+0.000866154 N*u=+1.19703
+tilt K=2 shift=0.5 N=68 grid=256 u(centre)=-0.00076512 N*u=-0.0520282
+tilt K=2 shift=0.5 N=272 grid=256 u(centre)=-0.000213543 N*u=-0.0580837
+tilt K=2 shift=0.5 N=1082 grid=256 u(centre)=-5.49601e-05 N*u=-0.0594668
+tilt K=10 shift=0.0 N=199602 grid=256 u(centre)=+0.026609 N*u=+5311.21
+tilt K=10 shift=0.0 N=798402 grid=256 u(centre)=+0.00634205 N*u=+5063.51
+tilt K=10 shift=0.0 N=3193608 grid=256 u(centre)=+0.00156792 N*u=+5007.31
+tilt K=10 shift=0.5 N=3276 grid=456 u(centre)=+0.00952904 N*u=+31.2171
+tilt K=10 shift=0.5 N=13104 grid=913 u(centre)=+0.00230155 N*u=+30.1596
+tilt K=10 shift=0.5 N=52414 grid=1827 u(centre)=+0.000570758 N*u=+29.9157
