@@ -2,7 +2,7 @@
 
 Xulei Sun, Yale University · xulei.sun@yale.edu
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Numerical checks](verification/) · [Lean proof](lean/README.md)
+[Paper, version 3](main.pdf) · [LaTeX source](main.tex) · [Numerical checks](verification/) · [Lean proofs](lean/README.md) · [Coverage](lean/COVERAGE.md)
 
 A triangular lattice crystal has lattice-valued slips and integer changes of angular lift. Dislocations and disclinations enter the same local Burgers vector. The energy uses linearized elasticity. The angular character has frequency $2\pi/\sqrt{3}$.
 
@@ -16,9 +16,9 @@ A triangular lattice crystal has lattice-valued slips and integer changes of ang
 
 The correlations are nondecreasing in inverse temperature at fixed energies. The two orientational thresholds are positive, finite and strictly separated. The bounds leave gaps between the three intervals. With disclinations forbidden, a hexatic persists at sufficiently small inverse temperature $\beta$ even with $\beta w_0$ fixed at any finite positive value.
 
-**Theorem 2** (page 4) treats the high-temperature Ariza–Ortiz crystal at fixed $w_0$, without disclinations. Both logarithmic slopes for the sixfold correlation have leading term $18/(\pi A\beta w_0)$ with exponentially small relative error. A unique exponent at fixed temperature remains open. Section 9 treats the zero-strain Hessian before the volume limit. Section 11 gives a convergent series for the longitudinal structure factor after the volume limit.
+**Theorem 2** (page 4) treats the high-temperature Ariza–Ortiz crystal at fixed $w_0$, without disclinations. The position correlation is positive and decays exponentially. Both logarithmic slopes for the sixfold correlation have leading term $18/(\pi A\beta w_0)$ with exponentially small relative error. A unique exponent at fixed temperature remains open. The elastic response vanishes when we take the second derivative at zero strain in the box and then increase the volume.
 
-Theorem 1 is also proved in Lean 4.
+For the Burgers structure factor we first take the volume limit at fixed $k$, then let $k$ tend to zero. The leading matrix is $\chi_\beta kk^t/(\beta w_0\lvert k\rvert^2)$. Section 11 gives two series for $\chi_\beta$: (11.10) uses the covariance expansion, and (11.12) uses finite-box second moments.
 
 The low-temperature paper is available on [Zenodo](https://doi.org/10.5281/zenodo.25662052).
 
@@ -32,9 +32,17 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex &&
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ~~~
 
-## Lean proof of Theorem 1
+## Lean proofs
 
-[`lean/`](lean/README.md) contains a complete proof of Theorem 1 in Lean 4 with Mathlib, including the Gibbs states in infinite volume and the statements without disclinations. [`lean/Melting/Statement.lean`](lean/Melting/Statement.lean) contains the statement. The theorem depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. Theorem 2 has a written proof only.
+Both theorems are proved in Lean 4.34.1 with Mathlib. Import `Melting` for the following results, all without additional hypotheses.
+
+| Result | Statement | Proof |
+| --- | --- | --- |
+| Theorem 1 | [`Melting.Theorem1`](lean/Melting/Statement.lean) | [`Melting.two_step_melting`](lean/Melting/Assembly.lean) |
+| Theorem 2 | [`Melting.Theorem2`](lean/Melting/StatementFine.lean) | [`Melting.fine`](lean/Melting/Fine/Result.lean) |
+| (1.10) with the coefficient from (11.12) | [`Melting.Fine.ExplicitSpectrum`](lean/Melting/Fine/Common.lean) | [`Melting.fine_formula`](lean/Melting/Fine/Result.lean) |
+
+The [coverage table](lean/COVERAGE.md) links the proofs to the paper. Section 12.1 explains the finite-step argument used in Lean for the directional limit. The random Hessian series (11.10) is proved separately in the paper. [`Audit.lean`](lean/Audit.lean) checks the transitive axiom dependencies of each local declaration. The [audit log](lean/axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` as axioms.
 
 ~~~sh
 cd lean

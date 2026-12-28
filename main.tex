@@ -4,7 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
 \usepackage[pdfencoding=auto,bookmarksnumbered]{hyperref}
 \definecolor{ink}{RGB}{18,84,101}
-\hypersetup{pdftitle={Two-step melting of a two-dimensional crystal},
+\hypersetup{pdftitle={Two-step melting of a two-dimensional crystal},pdfsubject={Version 3},
  pdfauthor={Xulei Sun},colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
 \pdfsuppressptexinfo=15
 \pdftrailerid{}
@@ -47,6 +47,7 @@
 \vspace{10pt}
 {\large Xulei Sun}\\[2pt]
 Yale University \quad \href{mailto:xulei.sun@yale.edu}{\texttt{xulei.sun@yale.edu}}
+\quad Version 3
 \end{center}
 \begin{abstract}
 We prove solid, hexatic and liquid correlation bounds on three open
@@ -62,7 +63,7 @@ $w_0$ we obtain the leading sixfold exponent $18/(\pi A\beta w_0)$,
 with exponentially small relative error, where $A$ is the cell area.
 We also determine the long-wavelength Burgers structure factor and prove
 that the response to an infinitesimal shear vanishes.
-The theorem on the three temperature intervals is also proved in Lean~4.
+Both theorems are also proved in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -264,9 +265,11 @@ Then
  &\le G_6^0\le C_{\beta,w_0,\delta}(2+r)^{-(1-\eps)\eta_0} .
  \label{six}
 \end{align}
+The constants in \eqref{posfine} are uniform in $0\ne v\in\T^*$.
 Only the upper bound in \eqref{six} requires bulk clearance.
-For increasing equal-side boxes, $\lim_{\Lambda} f_{\Lambda,F}''(0)=0$
-for every $F$. At each sufficiently small $k\ne0$ the limit
+Take equal-side boxes with side length tending to infinity and arbitrary
+translations. Then $\lim_{\Lambda} f_{\Lambda,F}''(0)=0$ for every $F$.
+At each sufficiently small $k\ne0$ the limit
 $S(k)=\lim_\Lambda S_\Lambda(k)$ exists and
 \begin{equation}\label{spec}
  S(k)=\frac{\chi_\beta}{\beta w_0}\frac{kk^t}{|k|^2}+o(1)
@@ -277,8 +280,8 @@ The transverse component is $O_{w_0}(|k|^2/\beta)$.
 
 Formula \eqref{six} determines the common leading term of the lower
 and upper logarithmic slopes as $\beta\downarrow0$. A unique slope at
-fixed $\beta$ remains open. Equation~\eqref{chi} gives a convergent
-formula for $\chi_\beta$. The volume limit in \eqref{spec} matters since
+fixed $\beta$ remains open. Equations \eqref{chi} and \eqref{boxchi}
+give convergent formulas for $\chi_\beta$. The volume limit in \eqref{spec} matters since
 $S_\Lambda(0)=0$ by neutrality. In contrast, the strain derivative is
 taken in finite volume. In particular the shear response vanishes in
 the order of limits in which it is positive at low temperature
@@ -576,9 +579,12 @@ factor $1/(j-1)!$. Induction gives $T_h(P')\le b_{P'}e^{5n_{P'}}$,
 since there are at most $2n_{P'}$ vertices. Marking any polymer at the
 given vertex proves the bound. Absolute convergence justifies the
 identity by scaling all weights from zero, then removing finite cutoffs.
-For real weights, or weights paired under conjugation, $Z>0$.
+For real weights, or if an involution preserving compatibility pairs
+the weights under conjugation, $Z>0$.
 Deleting all polymers touching $a$ vertices changes the logarithm by at
-most $\rho a$. All these estimates persist under further deletions.
+most $\rho a$. The absolute bounds persist under further deletions.
+For positivity in the conjugate case we keep both members of each
+remaining pair.
 
 
 \section{The hexatic upper bounds at fixed core cost}\label{blocksec}
@@ -1724,9 +1730,9 @@ for an edge test $G$ reads
  \frac{\sum_{j\in\mathcal J} e^{-(j+G)^t Q_0(j+G)/(2\beta)}}
       {\sum_{j\in\mathcal J} e^{-j^t Q_0j/(2\beta)}} .
 \end{equation}
-For position one may equivalently keep the Gaussian unshifted and
-require divergence $v(\delta_x-\delta_y)$ in the numerator, by shifting
-the current by $lv$.
+For position, shifting the current by $lv$ leaves the Gaussian
+unshifted and imposes
+$d^*j|_\Lambda=[v(\delta_x-\delta_y)]|_\Lambda$ in the numerator.
 
 Split the unconstrained real Gaussian as in \eqref{smooth}, with
 covariances $Q_0D/\beta$ and $tI/\beta$. Denote the first law by
@@ -1764,9 +1770,12 @@ series used below may thus be differentiated any fixed number of times
 with the indicated polynomial losses.
 
 \subsection{Position and infinitesimal strain}
-For a position insertion use the sourced currents in \eqref{period}.
-Fix all components touching the two sources. Their total size $n$ is
-at least $\min(r,d_x+d_y)$ by summing divergences. The remaining sum
+If $x=y$ or both sites are exterior, $G_v^0=1$ and the minimum in
+\eqref{posfine} is zero. Otherwise use the sourced currents in
+\eqref{period}. Fix the components containing a nonzero interior source.
+Summing divergences shows that each must reach the other source or the
+exterior. Thus their total size $n$ is at least $\min(r,d_x+d_y)$,
+with $d_z=0$ for an exterior site $z$. The remaining sum
 deletes polymers meeting their vertices, at cost at most $e^{2\rho n}$
 relative to $W(Y)$. The same count $3(n+1)36^n$ as in
 Section~\ref{liquid} and the nonzero weight $L(t/(2\beta))$ per edge
@@ -1788,7 +1797,8 @@ completion of the square gives
 \end{equation}
 where the current law is the normalized denominator of
 \eqref{exactpoisson}. The constant $R_F$ is the minimum of
-$\norm{PB'}^2+2w_0\norm{\C(B'-U)}^2$. With $b_\partial$ the number of
+$\norm{PB'}^2+2w_0\norm{\C(B'-U)}^2$ over all real active bond fields
+$B'$ without a compatibility constraint. With $b_\partial$ the number of
 bonds crossing the boundary,
 \[
  0\le R_F,\qquad R_F+\norm{\K m}^2
@@ -1852,7 +1862,8 @@ The angular row takes value $1+O_{w_0}(|k|)$ on the minimizer.
 Splitting off the complementary block gives its inverse quadratic
 form $1/(w_0A^2|k|^2)+O_{w_0}(|k|^{-1})$.
 
-Apply this to the difference of two rotations. The Fourier measure
+For $x=y$ the angular difference is zero. For $r\ge1$ apply this
+estimate to the difference of the two rotations. The Fourier measure
 is $A\,d^2k/(2\pi)^2$ and the difference gives
 $2(1-\cos(k\cdot(x-y)))$. Below radius $1/r$ use the quadratic bound.
 Up to a fixed small radius the cosine has angular average
@@ -2257,7 +2268,7 @@ amplitudes use $L^2$ truncation and the uniform Hessian operator bound.
 This proves convergence to \eqref{randomop} on each truncated wave.
 It does not require independence of the wave and the Hessian.
 
-At fixed nonzero $k$ replace each factor in a finite product from
+At fixed $k\notin\T^*$ replace each factor in a finite product from
 right to left, controlling previously incurred errors by operator norms.
 The bounds $u^n$ permit the time integrals and the series to pass to
 the limit. Write $\mathcal R(k)$ for the matrix obtained by inserting
@@ -2278,7 +2289,10 @@ gives
  \beta S(k)=L(-k)\mathcal R(-k)L(-k)^* .
 \end{equation}
 Indeed the finite quadratic test has input wave $e^{-ik\cdot x}$
-with the conjugate-transposed face row. The full cells and active
+with the conjugate-transposed face row. The cell multipliers are
+periodic under reciprocal lattice shifts. In $L(-k)$ we use the
+actual wave vector: the two face centers can acquire different
+phases under such a shift. The full cells and active
 faces differ by only a boundary layer. The uniform covariance bound
 in \eqref{physical} makes its contribution vanish. This proves
 existence at each such wave number.
@@ -2350,17 +2364,152 @@ five-dimensional image and the remaining unit image, by the estimates
 above. Squaring proves the stated transverse bound. This completes
 Theorem~\ref{fine}.
 
+\paragraph{A formula in terms of finite boxes.}
+The following argument gives the volume limit of $S_\Lambda(k)$ at
+every positive temperature and every $k$. At high temperature it gives
+a second expression for $\chi_\beta$ in terms of equilibrium moments.
+For $z\in\T$ let $\Lambda_L(z)$ be the box with lower corner $z$ and
+$L$ sites on each side. For $\xi\in\mathbb C^2$ put
+$P_\Lambda(k,\xi)=\E|\xi^*\widehat q(k)|^2$. Then
+\begin{equation}\label{boxpower}
+ \xi^* S(k)\xi
+ =\sup_{z\in\T,\,L\ge1}\frac{P_{\Lambda_L(z)}(k,\xi)}{(L+1)^2}.
+\end{equation}
+
+Indeed, for a real linear test $F$ on $\cB$, the function
+$e^{-\beta\HH(B)}(\E[(FB)^2]-(FB)^2)$ has nonnegative Fourier
+transform by \eqref{cov} and inversion symmetry. Its integral on any
+closed subgroup is nonnegative: apply Fourier inversion on the vector
+part and Poisson summation on the lattice part, or integrate the
+positive definite kernel against Gaussian windows on the subgroup and
+let their widths tend to infinity. For the latter argument, divide the
+double integral against two copies of a window by its squared $L^2$
+norm. The normalized overlap of the window with its translate by $B$
+is at most one by Cauchy--Schwarz and at least $e^{-t\HH(B)}$ for the
+window $e^{-t\HH}$. The lower bound follows by averaging the translates
+by $B$ and $-B$ and using $\cosh u\ge1$. Dominated convergence applies
+as $t\downarrow0$.
+
+Take the subgroup of sums of independent copies of a smaller box,
+translated into the large box and extended by zero. Leave one empty
+row and column between copies. Their active bonds and faces are disjoint,
+so their energies add. Apply the inequality to the real and imaginary
+parts of $\xi^*\widehat q(k)$. Each translation contributes a phase
+of modulus one, and the means vanish. Thus the power in the large box
+is at least the number of copies times the power in the small box.
+Dividing by the volume and letting the large side tend to infinity
+gives the lower bound in \eqref{boxpower}. By \eqref{poisson} the power
+is at most $\#\{\text{active faces}\}|\xi|^2/(2\beta w_0)$.
+There are at most $2(L+1)^2$ such faces, so the supremum is finite.
+Using the large box itself in the supremum proves the reverse bound
+in the limit. Polarization gives the matrix limit.
+
+For example, take $G\cdot b_1=2\pi$, $G\cdot b_2=0$.
+In the one-site box at zero, a slip $b_1$ on the bond from $0$ to
+$b_1$ and zero slips elsewhere give two opposite charges with phases
+$e^{2\pi i/3}$ and $e^{4\pi i/3}$. Thus $|b_1^t\widehat q(G)|^2=3$
+on an event of positive probability. By \eqref{boxpower},
+$b_1^t S(G)b_1>0$ even though $S(0)=0$.
+
+Return to the temperatures of Theorem~\ref{fine}. For integers $m\ge0$ set
+\[
+ a_m=\beta w_0\!\!\sup_{\substack{0<|k|_\infty\le1/(m+1)\\
+                                  z\in\T,\,L\ge1}}
+ \frac{P_{\Lambda_L(z)}(k,k/|k|)}{(L+1)^2}.
+\]
+Here $|k|_\infty$ is the maximum of the two absolute Cartesian
+coordinates. Equations \eqref{spec} and \eqref{boxpower} give
+$a_m\downarrow\chi_\beta$, hence the absolutely convergent formula
+\begin{equation}\label{boxchi}
+ \chi_\beta=a_0-\sum_{m\ge0}(a_m-a_{m+1}).
+\end{equation}
+The error in \eqref{boxchi} after subtracting the first $m$ terms
+is $a_m-\chi_\beta$. The coefficient is unique, since the trace of
+the leading matrix in \eqref{spec} is $\chi_\beta/(\beta w_0)$ for
+every $k\ne0$. For a geometric error bound one can use \eqref{chi},
+truncated in the number of Hessian factors.
+
+\paragraph{An estimate before the directional limit.}
+Here is the comparison used in the formal proof to control the
+longitudinal power. Let $h$ be a real vector field on faces and
+replace $\C B$ by $\C B+s h$ in the energy. For the resulting partition
+function $Z_h$,
+\[
+ \frac{Z_h''(0)}{2Z_h(0)}
+ =-\beta w_0\norm{h}^2+2(\beta w_0)^2\E[\ip{h}{q}^2] .
+\]
+Take a transverse bond field $U_e=H_eJa_e$ and put
+$X=B+sU$, $d_h=h-\C U$. In the variables $(X,s)$ the quadratic
+form in the exponent, with its sign reversed, is bounded above by
+\[
+ r_0\sum_e |[X_e]|^2+2\beta w_0s^2\norm{d_h}^2,\qquad
+ r_0=\beta(1+24w_0),
+\]
+where brackets denote lattice coordinates. This uses
+$\norm{\C X}^2\le6\norm X^2$ and $|X_e|^2\le2|[X_e]|^2$.
+Increasing the form decreases the ratio of the translated to the
+untranslated partition function. To see this, use two copies as in
+Section~\ref{comparison}, one integrated over the translate by
+$(sU,s)$ and one over the original group. Both half-sum and
+half-difference carry half the translation and still have identical
+conditional laws on each coset. Thus the cosine mean on the translate
+is at most the original cosine mean. Averaging the frequency against a
+Gaussian gives the assertion for adding one square, and iteration
+gives the comparison.
+
+Fix $k\ne0$, write $e=k/|k|$ and take $h_f=e\cos(k\cdot p_f)$ and
+$h_f=e\sin(k\cdot p_f)$ in turn. For the first test put
+$\theta_i=-2\sin(k\cdot i)/(A|k|)$ and $H_{ij}=(\theta_i+\theta_j)/2$;
+for the second replace sine by negative cosine. On each face with
+three active bonds, midpoint integration gives
+$\C U=-(A/2)\nabla I\theta$ for the affine interpolant $I\theta$.
+Its gradient differs from the gradient of the smooth wave at the
+face center by $O(|k|)$, so $|d_h|=O(|k|)$. The remaining faces cost
+$O_k(L)$ in squared norm. For the diagonal form, periodize each
+bond weight and divide by a constant just below its minimum, writing
+the result as $1+g$. One can take
+$10^{-6}\le g\le 1/65536$ for sufficiently small $\beta$.
+Poisson summation gives
+$\|\nabla^2\log g\|_\infty\le C_{w_0}e^{-c_{w_0}/\beta}$
+by summing the nonzero modes with two powers of frequency.
+
+Expand the product and condition on the selected bonds. On a component
+of $n$ bonds away from the exterior, translate the site variables by a
+constant rotation to subtract the value of $H$ at one of its bonds.
+The remaining shift per bond is $O(n|s|)$ because the sine and cosine
+increments are bounded by $|k|$ on a unit bond. On components touching
+the exterior use the bound $O_k(|s|)$. At zero shift the probability
+of containing a specified set of $n$ bonds is at most $65536^{-n}$,
+by deleting those bonds. The connected support count gives bounded
+second moments of the component size at each bond and $O(L)$ expected
+bonds in components touching the exterior. Differentiating twice,
+the square of the first logarithmic derivative is nonnegative.
+The comparison therefore gives
+\[
+ \frac{Z_h''(0)}{2Z_h(0)}
+ \ge -2\beta w_0\norm{d_h}^2
+       - C_{w_0}e^{-c_{w_0}/\beta}N-O_{k,w_0,\beta}(L).
+\]
+The two values of $\norm{h}^2$ sum to $\#\F=2(L+1)^2-2$:
+for each face orientation the $(L+1)$-by-$(L+1)$ square of possible
+cell labels omits one corner. The two second moments
+$\E[\ip{h}{q}^2]$ sum to $N e^t S_\Lambda(k)e$.
+Add the estimates, divide by $2\beta w_0N$ and let $L\to\infty$
+at fixed $k$. Absorbing $\beta^{-1}$ by decreasing $c_{w_0}$ gives
+$1-C_{w_0}e^{-c_{w_0}/\beta}-O(|k|^2)
+\le\beta w_0 e^t S(k)e\le1$.
+
 
 \clearpage
-\section{Formal proof, numerical checks and open questions}
-\subsection{A formal proof of Theorem~\ref{three}}\label{formal}
-The directory \texttt{lean/} contains a proof of Theorem~\ref{three} in
-Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}. It has no unproved
-hypotheses and includes the infinite-volume states and the statements
-for the crystal without disclinations. Theorem~\ref{fine} has a written
-proof only. The model is defined in \texttt{Melting/Model.lean} on top of
-the formal crystal of \cite{Sun}. The file \texttt{Melting/Statement.lean}
-states the theorem as the proposition \texttt{Theorem1}.
+\section{Formal proofs, numerical checks and open questions}
+\subsection{Formal proofs in Lean}\label{formal}
+The directory \texttt{lean/} uses Lean~4 \cite{Lean} with Mathlib
+\cite{Mathlib}. The model in \texttt{Melting/Model.lean} extends the
+crystal of \cite{Sun}. The files \texttt{Melting/Statement.lean} and
+\texttt{Melting/StatementFine.lean} state Theorems \ref{three} and
+\ref{fine} as \texttt{Theorem1} and \texttt{Theorem2}. Both proofs
+have no additional hypotheses. The names in the table are relative
+to the namespace \texttt{Melting}.
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{}}
@@ -2378,10 +2527,19 @@ Section~\ref{blocksec} & \texttt{u}\\
 Sections~\ref{separation}--\ref{lower} & \texttt{l}\\
 Section~\ref{liquid} & \texttt{Hot.liquid}\\
 Section~\ref{boundaries} & \texttt{volume}\\
+\midrule
+Theorem~\ref{fine} & \texttt{fine : Theorem2}\\
+\eqref{posfine} & \texttt{Fine.position}\\
+\eqref{six} & \texttt{Fine.six\_lower}, \texttt{Fine.six\_upper}\\
+Zero-strain response & \texttt{Fine.elastic}\\
+Structure factor, volume limit & \texttt{Fine.spectrum\_limit}\\
+Transverse component & \texttt{Fine.transverse}\\
+Longitudinal limit & \texttt{Fine.oscillation}, \texttt{Fine.scalar\_limit}\\
+\eqref{spec} with $\chi_\beta$ from \eqref{boxchi} & \texttt{fine\_formula : Fine.ExplicitSpectrum}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The formal proof takes a different route in four places.
+Some differences between the two presentations are as follows.
 \begin{itemize}
 \setlength{\itemsep}{2pt}
 \item The triangular blocks of Section~\ref{blocksec} are reached by repeated
@@ -2395,10 +2553,73 @@ squares on a spanning forest, without a limit in an auxiliary parameter.
 continuous. The representative in a half-open interval is taken after the limit.
 For nested boxes the difference of two interior samples is corrected by a
 gauge transformation in the larger box before the samples are exchanged.
+\item For \eqref{posfine} and the strain derivative, comparison with a
+diagonal bond energy gives a positive expansion after summing the slips.
+For strain, only components meeting the exterior contribute to the
+bound on the second derivative.
+\item The proof of \eqref{six} uses heat integrals for the free covariance
+and the energy of a logarithmic profile. For the upper bound it adds a
+single real Gaussian variable along a rotation field. Reversing a current
+component cancels the first-order term.
+\item The volume limit follows from \eqref{boxpower}. A discrete Airy
+stress gives the transverse bound. The longitudinal estimate uses the
+trial rotation at the end of Section~\ref{spectrum}, with separate
+bounds for faces missing an active bond.
 \end{itemize}
-The project has 342 modules and about $38{,}800$ lines, of which 97 modules come
-from the formal proof in \cite{Sun}. The theorem depends only on the axioms
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\paragraph{The directional limit in Lean.}
+The proof uses \eqref{boxchi} for the coefficient. The series of
+expected Hessian products in \eqref{chi} is a separate argument in this paper.
+Here is how the formal proof obtains the limit at fixed $\beta$.
+Write $e=k/|k|$ and $b(k)=\beta w_0 e^t S(k)e$. In a box of side $L$
+the proof uses $j$ independent steps of random signs to approximate
+the Gaussian convolution in the coordinates $\sqrt\beta\,\K B$.
+It applies a Bellman recursion to the logarithm. After exponentiation
+the error per step is $O_L(j^{-3/2})$. Taylor bounds uniform in $j$
+allow two differentiations in the limit. For an input $v$ the linearized
+equation on sign histories is
+\[
+ Z_v=U(v+T\mathcal P_j Z_v).
+\]
+Here $U$ is the Hessian of the local perturbation at the terminal
+field, $T$ the covariance left after subtracting the independent bond
+part, and $\mathcal P_j$ the average of the $j$ conditional expectations
+given the signs before each step. The connected expansion gives
+$\norm U\le1/4$, and $T$ and $\mathcal P_j$ are contractions.
+For the projection $v$ of the face input $\sqrt{2\beta w_0}\,h$ onto
+$\ran\K$, the quantity $\norm v^2+\ip{\E Z_v}v$ tends to
+$(2\beta w_0)^2\E[\ip hq^2]$. Summing the cosine and sine tests and
+dividing by $4\beta w_0(L+1)^2$ thus gives
+$\beta w_0 P_{\Lambda_L(0)}(k,e)/(L+1)^2$ in the limit.
+
+For the next step let $v_x$ put $x$ on both face orientations in
+each padded cell, with zero extensions, and use it without projecting.
+Multiplication by a long wave commutes with $T$ on centered local
+fields up to a vanishing mean-square error. This follows by approximating
+interior projection rows in $\ell^2$ by finite rows and using independence
+at large separation. On constants the extra term is the longitudinal
+projection. Separating this term gives the bilinear form
+\[
+ B_{L,j}(x,y)=x\cdot y-\frac{\ip{\E Z_{v_x}}{v_y}}{2(L+1)^2}.
+\]
+It is independent of $k$. The resulting estimate is, for $0<\delta\le1/2$,
+\[
+ |b(k)B_{L,j}(e,e)-1|\le\delta
+\]
+for all sufficiently small nonzero $k$, then all sufficiently large
+$L$, then all sufficiently large $j$. Packing rotated boxes as in
+\eqref{boxpower} gives $b(R'k)=b(k)$ for rotation $R'$ through $2\pi/3$.
+Averaging over the three rotations replaces $B_{L,j}(e,e)$ by
+$\frac12\operatorname{tr} B_{L,j}$. This average is at least $1/2$
+since $0\le b(k)\le1$. Given two such wave vectors, choose the same
+$L,j$ for both and their rotations. Their values of $b$ differ by at
+most $4\delta$. Thus the oscillation tends to zero without taking a
+limit of the forms $B_{L,j}$.
+
+The file \texttt{Audit.lean} checks the axioms used by every declaration
+in the project, including private lemmas and generated declarations.
+The three axioms are \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
 
 \subsection{Finite checks}
 The proofs use no numerical input. At $k=0.0005(0.8,0.6)$ and $w_0=1$
@@ -2465,6 +2686,7 @@ $U,A_{\rm full},\DD$ & Minimizer map, energy coordinates, squared modular differ
 $\K,H,Q_0$ & Energy map at $s=0$, its Gram operator and finite inverse\\
 $\Pi,M$ & Range projection, scaled covariance of the free smoothed field\\
 $N,S_\Lambda(k),\chi_\beta$ & Site count, Burgers structure factor, longitudinal coefficient\\
+$P_\Lambda(k,\xi),a_m$ & Second moment before division by $N$, upper bounds in \eqref{boxchi}\\
 \bottomrule
 \end{tabular}
 \endgroup
